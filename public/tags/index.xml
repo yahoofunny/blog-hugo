@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Tags on bt&#39;s Blog</title>
+		<link>http://localhost:4323/tags/</link>
+		<description>Recent content in Tags on bt&#39;s Blog</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 25 Jun 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:4323/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>期末复习</title>
+				<link>http://localhost:4323/tags/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0/</link>
+				<pubDate>Thu, 25 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>模电</title>
+				<link>http://localhost:4323/tags/%E6%A8%A1%E7%94%B5/</link>
+				<pubDate>Thu, 25 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/%E6%A8%A1%E7%94%B5/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>电路</title>
+				<link>http://localhost:4323/tags/%E7%94%B5%E8%B7%AF/</link>
+				<pubDate>Thu, 25 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/%E7%94%B5%E8%B7%AF/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>排序</title>
+				<link>http://localhost:4323/tags/%E6%8E%92%E5%BA%8F/</link>
+				<pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/%E6%8E%92%E5%BA%8F/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>数据结构</title>
+				<link>http://localhost:4323/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/</link>
+				<pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>查找</title>
+				<link>http://localhost:4323/tags/%E6%9F%A5%E6%89%BE/</link>
+				<pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/%E6%9F%A5%E6%89%BE/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>算法</title>
+				<link>http://localhost:4323/tags/%E7%AE%97%E6%B3%95/</link>
+				<pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/%E7%AE%97%E6%B3%95/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>考试</title>
+				<link>http://localhost:4323/tags/%E8%80%83%E8%AF%95/</link>
+				<pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/%E8%80%83%E8%AF%95/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Games</title>
+				<link>http://localhost:4323/tags/games/</link>
+				<pubDate>Sun, 14 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/games/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Happy</title>
+				<link>http://localhost:4323/tags/happy/</link>
+				<pubDate>Sun, 14 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/happy/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Isolated</title>
+				<link>http://localhost:4323/tags/isolated/</link>
+				<pubDate>Sun, 14 Jun 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:4323/tags/isolated/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>

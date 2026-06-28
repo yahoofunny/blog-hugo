@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=4323&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>电路与模拟电子技术 — 完整复习笔记 • bt&#39;s Blog</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <script src="/clawd-pet.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body class="spacex-body min-h-screen text-white">
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="/spacex.mp4" type="video/mp4"/>
+    </video>
+  </div>
+  <div class="video-overlay"></div>
+
+  <header class="glass-header">
+    <div class="max-w-7xl mx-auto px-6 flex items-center h-16">
+      <button id="sidebar-btn" class="text-white/70 hover:text-white mr-4" aria-label="Toggle sidebar" onclick="window._toggleSidebar()">
+        <svg id="sb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="/" class="text-lg font-bold tracking-wider uppercase">bt&#39;s Blog</a>
+      <nav class="flex gap-4 text-sm ml-auto items-center">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/radio/" class="nav-link">Gadgets</a>
+        <a href="https://github.com/yahoofunny/liquid-glasses-template-for-blog" target="_blank" class="nav-link opacity-70 hover:opacity-100" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16">
+    <div class="flex gap-8">
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
+      <aside id="sidebar-mobile" class="fixed top-0 left-0 h-full w-72 z-50 -translate-x-full transition-transform duration-300 bg-black/90 backdrop-blur-xl border-r border-white/10 p-6 pt-20 overflow-y-auto lg:hidden">
+        <div id="sidebar-content"></div>
+      </aside>
+
+      <aside id="sidebar" class="w-64 shrink-0 hidden md:block">
+        <div class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto space-y-6">
+          
+          <div class="glass-card !p-4">
+            <h3 class="text-xs font-semibold text-white/50 uppercase tracking-widest mb-3">On This Page</h3>
+            <nav class="text-xs space-y-1">
+              <nav id="TableOfContents">
+  <ul>
+    <li><a href="#11-电路与电路模型">1.1 电路与电路模型</a></li>
+    <li><a href="#12-电路的基本物理量">1.2 电路的基本物理量</a>
+      <ul>
+        <li><a href="#电流">电流</a></li>
+        <li><a href="#电压">电压</a></li>
+        <li><a href="#电位">电位</a></li>
+        <li><a href="#功率与电源负载判断-">功率与电源/负载判断 🔥</a></li>
+      </ul>
+    </li>
+    <li><a href="#13-电阻电容电感元件">1.3 电阻、电容、电感元件</a>
+      <ul>
+        <li><a href="#电阻">电阻</a></li>
+        <li><a href="#电容">电容</a></li>
+        <li><a href="#电感">电感</a></li>
+      </ul>
+    </li>
+    <li><a href="#14-电压和电流的参考方向">1.4 电压和电流的参考方向</a></li>
+    <li><a href="#15-欧姆定律">1.5 欧姆定律</a></li>
+    <li><a href="#16-基尔霍夫定律-">1.6 基尔霍夫定律 🔥</a>
+      <ul>
+        <li><a href="#kcl基尔霍夫电流定律">KCL（基尔霍夫电流定律）</a></li>
+        <li><a href="#kvl基尔霍夫电压定律">KVL（基尔霍夫电压定律）</a></li>
+      </ul>
+    </li>
+    <li><a href="#17-电路中电位的概念及其计算-">1.7 电路中电位的概念及其计算 🔥</a>
+      <ul>
+        <li><a href="#电位计算步骤">电位计算步骤</a></li>
+      </ul>
+    </li>
+    <li><a href="#21-电阻的串联与并联">2.1 电阻的串联与并联</a>
+      <ul>
+        <li><a href="#串联">串联</a></li>
+        <li><a href="#并联">并联</a></li>
+      </ul>
+    </li>
+    <li><a href="#22-电阻的-y-δ-等效变换">2.2 电阻的 Y-Δ 等效变换</a></li>
+    <li><a href="#23-电源的两种模型及其等效变换-">2.3 电源的两种模型及其等效变换 🔥</a></li>
+    <li><a href="#24-支路电流法与网孔电流法">2.4 支路电流法与网孔电流法</a></li>
+    <li><a href="#25-叠加定理-">2.5 叠加定理 🔥🔥🔥</a></li>
+    <li><a href="#26-戴维南定理-">2.6 戴维南定理 🔥🔥🔥🔥🔥</a>
+      <ul>
+        <li><a href="#最大功率传输定理-">最大功率传输定理 🔥</a></li>
+      </ul>
+    </li>
+    <li><a href="#27-受控电源">2.7 受控电源</a></li>
+    <li><a href="#31-动态电路的基本概念">3.1 动态电路的基本概念</a></li>
+    <li><a href="#32-换路定则-">3.2 换路定则 🔥🔥🔥</a></li>
+    <li><a href="#33-初始值与稳态值的确定">3.3 初始值与稳态值的确定</a>
+      <ul>
+        <li><a href="#初始值">初始值</a></li>
+        <li><a href="#稳态值t-to-infty">稳态值（$t \to \infty$）</a></li>
+      </ul>
+    </li>
+    <li><a href="#34-时间常数-τ">3.4 时间常数 τ</a></li>
+    <li><a href="#35-rc-电路的暂态过程">3.5 RC 电路的暂态过程</a>
+      <ul>
+        <li><a href="#零输入响应放电">零输入响应（放电）</a></li>
+        <li><a href="#零状态响应充电">零状态响应（充电）</a></li>
+      </ul>
+    </li>
+    <li><a href="#36-三要素法-">3.6 三要素法 🔥🔥🔥🔥🔥</a></li>
+    <li><a href="#37-微分电路与积分电路">3.7 微分电路与积分电路</a>
+      <ul>
+        <li><a href="#微分电路">微分电路</a></li>
+        <li><a href="#积分电路">积分电路</a></li>
+      </ul>
+    </li>
+    <li><a href="#41-正弦量的基本概念">4.1 正弦量的基本概念</a>
+      <ul>
+        <li><a href="#三要素">三要素</a></li>
+      </ul>
+    </li>
+    <li><a href="#42-正弦量的相量表示法-">4.2 正弦量的相量表示法 🔥🔥🔥</a></li>
+    <li><a href="#43-单一参数的正弦交流电路">4.3 单一参数的正弦交流电路</a></li>
+    <li><a href="#44-rlc-串联交流电路-">4.4 RLC 串联交流电路 🔥🔥🔥</a></li>
+    <li><a href="#45-阻抗的串并联-">4.5 阻抗的串并联 🔥</a></li>
+    <li><a href="#46-谐振电路-">4.6 谐振电路 🔥🔥🔥🔥🔥</a>
+      <ul>
+        <li><a href="#谐振条件">谐振条件</a></li>
+        <li><a href="#谐振频率">谐振频率</a></li>
+        <li><a href="#串联谐振电压谐振">串联谐振（电压谐振）</a></li>
+        <li><a href="#并联谐振电流谐振">并联谐振（电流谐振）</a></li>
+      </ul>
+    </li>
+    <li><a href="#47-功率-">4.7 功率 🔥🔥🔥</a></li>
+    <li><a href="#71-半导体基础知识">7.1 半导体基础知识</a>
+      <ul>
+        <li><a href="#本征半导体">本征半导体</a></li>
+        <li><a href="#杂质半导体">杂质半导体</a></li>
+      </ul>
+    </li>
+    <li><a href="#72-pn-结-">7.2 PN 结 🔥🔥</a>
+      <ul>
+        <li><a href="#形成">形成</a></li>
+        <li><a href="#单向导电性">单向导电性</a></li>
+      </ul>
+    </li>
+    <li><a href="#73-半导体二极管">7.3 半导体二极管</a>
+      <ul>
+        <li><a href="#伏安特性">伏安特性</a></li>
+        <li><a href="#二极管电路分析">二极管电路分析</a></li>
+      </ul>
+    </li>
+    <li><a href="#74-稳压二极管-">7.4 稳压二极管 🔥🔥🔥🔥🔥</a>
+      <ul>
+        <li><a href="#稳压电路分析">稳压电路分析</a></li>
+      </ul>
+    </li>
+    <li><a href="#75-晶体管bjt">7.5 晶体管（BJT）</a>
+      <ul>
+        <li><a href="#放大条件">放大条件</a></li>
+        <li><a href="#三个工作区">三个工作区</a></li>
+        <li><a href="#三种组态">三种组态</a></li>
+      </ul>
+    </li>
+    <li><a href="#76-场效应管-fet">7.6 场效应管 (FET)</a>
+      <ul>
+        <li><a href="#与-bjt-对比">与 BJT 对比</a></li>
+      </ul>
+    </li>
+    <li><a href="#77-特殊二极管">7.7 特殊二极管</a></li>
+    <li><a href="#考试重点速查">考试重点速查</a></li>
+  </ul>
+</nav>
+            </nav>
+          </div>
+          
+          <div class="glass-card !p-4">
+            <h3 class="text-xs font-semibold text-white/50 uppercase tracking-widest mb-3">All Posts</h3>
+            <ul class="space-y-0.5">
+              
+              <li><a href="/posts/%E7%94%B5%E8%B7%AF%E6%A8%A1%E7%94%B5-%E5%AE%8C%E6%95%B4%E5%A4%8D%E4%B9%A0/" class="block text-xs py-1 transition-colors truncate text-white font-semibold">电路与模拟电子技术 — 完整复习笔记</a></li>
+              
+              <li><a href="/posts/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E6%8E%92%E5%BA%8F-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">数据结构 —— 排序（Sort）完整教程</a></li>
+              
+              <li><a href="/posts/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E6%9F%A5%E6%89%BE-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">数据结构 —— 查找（Search）完整教程</a></li>
+              
+              <li><a href="/posts/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95%E6%95%99%E7%A8%8B/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">数据结构与算法完整教程</a></li>
+              
+              <li><a href="/posts/%E9%9A%8F%E7%AC%94/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">随笔</a></li>
+              
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main" class="flex-1 min-w-0 pb-16">
+        
+<article class="glass-card !p-8 md:!p-12">
+  <header class="mb-10">
+    <h1 class="text-3xl md:text-4xl font-bold mb-3">电路与模拟电子技术 — 完整复习笔记</h1>
+    <p class="text-white/40 text-sm uppercase tracking-wider">2026-06-25</p>
+  </header>
+  <div class="prose max-w-none">
+    <h2 id="11-电路与电路模型">1.1 电路与电路模型</h2>
+<p>电路是由电气设备和元件按一定方式连接而成的电流通路。电路模型是用理想元件（R、L、C、电源等）近似表示实际电路。电路的三个组成部分：<strong>电源</strong>（提供电能）、<strong>负载</strong>（消耗电能）、<strong>中间环节</strong>（导线、开关等）。</p>
+<h2 id="12-电路的基本物理量">1.2 电路的基本物理量</h2>
+<h3 id="电流">电流</h3>
+<ul>
+<li>定义：$i = \frac{dq}{dt}$，单位安培（A）</li>
+<li><strong>参考方向</strong>：人为设定的正方向</li>
+<li>实际方向与参考方向一致 → 正；相反 → 负</li>
+</ul>
+<h3 id="电压">电压</h3>
+<ul>
+<li>定义：$u_{ab} = \frac{dW}{dq}$，单位伏特（V）</li>
+<li>方向：高电位 → 低电位</li>
+<li>参考极性可任意设定</li>
+</ul>
+<h3 id="电位">电位</h3>
+<ul>
+<li>定义：某点对参考点（地，0V）的电压</li>
+<li>电位是<strong>相对值</strong>，电压是两点电位之差</li>
+<li>等电位点之间导线短接不影响电路</li>
+</ul>
+<h3 id="功率与电源负载判断-">功率与电源/负载判断 🔥</h3>
+<ul>
+<li>$P = U \times I$，单位瓦特（W）</li>
+<li><strong>关联参考方向</strong>（电流从电压&quot;+&ldquo;流入）：P&gt;0 吸收→负载；P&lt;0 发出→电源</li>
+<li><strong>非关联参考方向</strong>：P&gt;0 发出→电源；P&lt;0 吸收→负载</li>
+</ul>
+<p><strong>【教材例1-1】</strong> 验证功率平衡并判断元件性质：</p>
+<ul>
+<li>元件1：P=5V×2A=10W（非关联，P&gt;0）→ 发出10W，电源</li>
+<li>元件2：P=2V×2A=4W（关联，P&gt;0）→ 吸收4W，负载</li>
+<li>元件3：P=−2V×2A=−4W（非关联，P&lt;0）→ 吸收4W，负载</li>
+<li>总发出=总吸收 → 功率平衡 ✓</li>
+</ul>
+<h2 id="13-电阻电容电感元件">1.3 电阻、电容、电感元件</h2>
+<h3 id="电阻">电阻</h3>
+<ul>
+<li><strong>线性电阻</strong>：$u = Ri$，伏安特性为过原点直线</li>
+<li>电导 $G = 1/R$，单位 S</li>
+<li>功率：$P = i^2R = u^2/R$（恒为正，耗能元件）</li>
+</ul>
+<h3 id="电容">电容</h3>
+<ul>
+<li>$q = Cu$，$i = C\frac{du}{dt}$</li>
+<li><strong>$u_C(0^+) = u_C(0^-)$</strong>：电容电压不能突变 🔥</li>
+<li>储能：$W_C = \frac{1}{2}Cu^2$</li>
+<li>直流稳态时 → <strong>开路</strong></li>
+</ul>
+<h3 id="电感">电感</h3>
+<ul>
+<li>$\Psi = Li$，$u = L\frac{di}{dt}$</li>
+<li><strong>$i_L(0^+) = i_L(0^-)$</strong>：电感电流不能突变 🔥</li>
+<li>储能：$W_L = \frac{1}{2}Li^2$</li>
+<li>直流稳态时 → <strong>短路</strong></li>
+</ul>
+<h2 id="14-电压和电流的参考方向">1.4 电压和电流的参考方向</h2>
+<p>电压参考方向有三种表示：正负极、双下标、实线箭头。电流参考方向有两种：实线箭头、双下标。</p>
+<p><strong>关联参考方向</strong>：电流从电压&rdquo;+&ldquo;极流入。分析时一旦确定方向，不得变动。</p>
+<h2 id="15-欧姆定律">1.5 欧姆定律</h2>
+<ul>
+<li>关联方向：$U = RI$ 或 $I = GU$</li>
+<li>非关联方向：$U = -RI$</li>
+<li><strong>全电路欧姆定律</strong>：$I = E/(R+r)$（r 为电源内阻）</li>
+</ul>
+<h2 id="16-基尔霍夫定律-">1.6 基尔霍夫定律 🔥</h2>
+<h3 id="kcl基尔霍夫电流定律">KCL（基尔霍夫电流定律）</h3>
+<ul>
+<li>$\sum I_{入} = \sum I_{出}$ 或 $\sum I = 0$</li>
+<li>本质：电荷守恒</li>
+<li><strong>推广</strong>：闭合面 = 广义节点</li>
+</ul>
+<p><strong>【教材例1-2】</strong> 列写节点KCL方程逐步求解各支路电流 $I_1$~$I_6$</p>
+<h3 id="kvl基尔霍夫电压定律">KVL（基尔霍夫电压定律）</h3>
+<ul>
+<li>$\sum U = 0$（沿闭合回路，电压代数和为零）</li>
+<li>绕行方向任意选，参考方向与绕行同向取正</li>
+<li>表达方式三：$\sum RI = \sum U_s$</li>
+</ul>
+<p><strong>【教材例1-3】</strong> 已知 $U_{ab}=20V, U_{bc}=10V$ 等，求 $U_{bd}$ 和 $U_{ed}$</p>
+<h2 id="17-电路中电位的概念及其计算-">1.7 电路中电位的概念及其计算 🔥</h2>
+<h3 id="电位计算步骤">电位计算步骤</h3>
+<ol>
+<li>选定参考点（地，0V）</li>
+<li>从参考点沿电路走到目标点</li>
+<li>经过电阻：顺电流→电位降（−IR）；逆电流→电位升（+IR）</li>
+<li>经过电压源：从+到−→降U；从−到+→升U</li>
+</ol>
+<h2 id="21-电阻的串联与并联">2.1 电阻的串联与并联</h2>
+<h3 id="串联">串联</h3>
+<ul>
+<li>$R_{eq} = R_1 + R_2 + \cdots$</li>
+<li>分压公式：$U_k = U \times \frac{R_k}{\sum R}$</li>
+</ul>
+<h3 id="并联">并联</h3>
+<ul>
+<li>$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots$</li>
+<li>两个并联：$R_{eq} = \frac{R_1 R_2}{R_1+R_2}$</li>
+<li>分流公式：$I_k = I \times \frac{G_k}{\sum G}$</li>
+</ul>
+<h2 id="22-电阻的-y-δ-等效变换">2.2 电阻的 Y-Δ 等效变换</h2>
+<p><strong>Y → Δ</strong>：$R_{ab} = \frac{R_a R_b + R_b R_c + R_c R_a}{R_c}$（轮换对称）</p>
+<p><strong>Δ → Y</strong>：$R_a = \frac{R_{ab} \times R_{ca}}{R_{ab} + R_{bc} + R_{ca}}$</p>
+<p>对称情况：$R_Y = \frac{1}{3}R_{\Delta}$</p>
+<h2 id="23-电源的两种模型及其等效变换-">2.3 电源的两种模型及其等效变换 🔥</h2>
+<table>
+	<thead>
+			<tr>
+					<th>变换</th>
+					<th>公式</th>
+					<th>内阻连接</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>电压源→电流源</td>
+					<td>$I_s = U_s/R$</td>
+					<td>R 并联</td>
+			</tr>
+			<tr>
+					<td>电流源→电压源</td>
+					<td>$U_s = I_s \times R$</td>
+					<td>R 串联</td>
+			</tr>
+	</tbody>
+</table>
+<p>⚠️ 只对外电路等效！理想电压源（R=0）不能变电流源；理想电流源（R=∞）不能变电压源。</p>
+<h2 id="24-支路电流法与网孔电流法">2.4 支路电流法与网孔电流法</h2>
+<ul>
+<li><strong>支路电流法</strong>：b 个支路 → (n−1)个KCL + [b−(n−1)]个KVL</li>
+<li><strong>网孔电流法</strong>：以网孔电流为未知量，每个网孔一个KVL</li>
+</ul>
+<h2 id="25-叠加定理-">2.5 叠加定理 🔥🔥🔥</h2>
+<p><strong>定理</strong>：线性电路中，任一响应 = 各独立源单独作用时产生响应的代数和。</p>
+<p><strong>步骤</strong>：</p>
+<ol>
+<li>每次只留一个独立源，其余电压源短路、电流源开路</li>
+<li>分别计算各分量</li>
+<li>代数和叠加</li>
+</ol>
+<p>⚠️ 只适用线性电路！<strong>功率不能叠加</strong>！</p>
+<h2 id="26-戴维南定理-">2.6 戴维南定理 🔥🔥🔥🔥🔥</h2>
+<p><strong>定理</strong>：任何线性有源二端网络 → 电压源 $U_{oc}$ + 电阻 $R_{eq}$ 串联。</p>
+<table>
+	<thead>
+			<tr>
+					<th>参数</th>
+					<th>求法</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>$U_{oc}$</td>
+					<td>断开外电路，端口开路电压</td>
+			</tr>
+			<tr>
+					<td>$R_{eq}$</td>
+					<td>①置零法：独立源全置零后端口电阻 ②$U_{oc}/I_{sc}$ 法</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="最大功率传输定理-">最大功率传输定理 🔥</h3>
+<ul>
+<li>$R_L = R_{eq}$ 时获最大功率</li>
+<li><strong>$P_{max} = \frac{U_{oc}^2}{4R_{eq}}$</strong></li>
+</ul>
+<h2 id="27-受控电源">2.7 受控电源</h2>
+<p>四种类型：VCVS（电压控电压）、VCCS（电压控电流）、CCVS（电流控电压）、CCCS（电流控电流）。受控源在叠加定理和戴维南定理中<strong>不能置零</strong>。</p>
+<h2 id="31-动态电路的基本概念">3.1 动态电路的基本概念</h2>
+<ul>
+<li><strong>稳态</strong>：电压电流不随时间变化</li>
+<li><strong>暂态（过渡过程）</strong>：从一种稳态到另一种稳态的过程</li>
+<li><strong>换路</strong>：开关动作、参数突变引起的电路状态改变</li>
+</ul>
+<h2 id="32-换路定则-">3.2 换路定则 🔥🔥🔥</h2>
+<table>
+	<thead>
+			<tr>
+					<th>元件</th>
+					<th>定则</th>
+					<th>原因</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>电容</td>
+					<td>$u_C(0^+) = u_C(0^-)$</td>
+					<td>电场能量 $\frac{1}{2}Cu^2$ 不能突变</td>
+			</tr>
+			<tr>
+					<td>电感</td>
+					<td>$i_L(0^+) = i_L(0^-)$</td>
+					<td>磁场能量 $\frac{1}{2}Li^2$ 不能突变</td>
+			</tr>
+	</tbody>
+</table>
+<p>其他量（$i_C$、$u_L$、$u_R$、$i_R$）可以突变。</p>
+<h2 id="33-初始值与稳态值的确定">3.3 初始值与稳态值的确定</h2>
+<h3 id="初始值">初始值</h3>
+<ol>
+<li>求 $u_C(0^-)$ 或 $i_L(0^-)$（换路前稳态值）</li>
+<li>由换路定则得 0⁺ 值</li>
+<li>画 0⁺ 等效电路：电容→电压源，电感→电流源</li>
+<li>求其他量的初始值</li>
+</ol>
+<h3 id="稳态值t-to-infty">稳态值（$t \to \infty$）</h3>
+<ul>
+<li>电容 → <strong>开路</strong>（$i_C = 0$）</li>
+<li>电感 → <strong>短路</strong>（$u_L = 0$）</li>
+</ul>
+<h2 id="34-时间常数-τ">3.4 时间常数 τ</h2>
+<table>
+	<thead>
+			<tr>
+					<th>电路</th>
+					<th>τ</th>
+					<th>单位</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>RC</td>
+					<td>$\tau = R_{eq}C$</td>
+					<td>秒(s)</td>
+			</tr>
+			<tr>
+					<td>RL</td>
+					<td>$\tau = L/R_{eq}$</td>
+					<td>秒(s)</td>
+			</tr>
+	</tbody>
+</table>
+<p>$R_{eq}$：从 C 或 L 两端看进去的戴维南等效电阻。</p>
+<p>τ 的物理意义：响应衰减到初始值 36.8% 所需时间。$t=3\tau\sim5\tau$ 后暂态基本结束。</p>
+<h2 id="35-rc-电路的暂态过程">3.5 RC 电路的暂态过程</h2>
+<h3 id="零输入响应放电">零输入响应（放电）</h3>
+<ul>
+<li>$u_C(t) = u_C(0^+) e^{-t/\tau}$</li>
+<li>$i(t) = \frac{u_C(0^+)}{R} e^{-t/\tau}$</li>
+</ul>
+<h3 id="零状态响应充电">零状态响应（充电）</h3>
+<ul>
+<li>$u_C(t) = U_s(1 - e^{-t/\tau})$</li>
+<li>$i(t) = \frac{U_s}{R} e^{-t/\tau}$</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>t</th>
+					<th>$u_C$ 充电</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>τ</td>
+					<td>$0.632U_s$</td>
+			</tr>
+			<tr>
+					<td>3τ</td>
+					<td>$0.95U_s$</td>
+			</tr>
+			<tr>
+					<td>5τ</td>
+					<td>$0.993U_s$</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="36-三要素法-">3.6 三要素法 🔥🔥🔥🔥🔥</h2>
+<p><strong>通用公式</strong>：
+$$f(t) = f(\infty) + [f(0^+) - f(\infty)] e^{-t/\tau}$$</p>
+<p>三要素：$f(0^+)$ 初始值、$f(\infty)$ 稳态值、$\tau$ 时间常数</p>
+<p><strong>解题模板</strong>：①求 $u_C(0^+)$ → ②求 $u_C(\infty)$ → ③求 $\tau$ → ④代入公式</p>
+<p>适用范围：<strong>一阶线性电路</strong></p>
+<h2 id="37-微分电路与积分电路">3.7 微分电路与积分电路</h2>
+<h3 id="微分电路">微分电路</h3>
+<ul>
+<li>条件：从电阻端输出，$\tau \ll t_w$</li>
+<li>矩形脉冲→尖脉冲</li>
+</ul>
+<h3 id="积分电路">积分电路</h3>
+<ul>
+<li>条件：从电容端输出，$\tau \gg t_w$</li>
+<li>$u_o = \frac{1}{RC}\int u_i dt$</li>
+</ul>
+<h2 id="41-正弦量的基本概念">4.1 正弦量的基本概念</h2>
+<h3 id="三要素">三要素</h3>
+<p>$$u(t) = U_m \sin(\omega t + \varphi)$$</p>
+<table>
+	<thead>
+			<tr>
+					<th>要素</th>
+					<th>符号</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>幅值</td>
+					<td>$U_m$、$I_m$</td>
+			</tr>
+			<tr>
+					<td>角频率</td>
+					<td>$\omega = 2\pi f = 2\pi/T$</td>
+			</tr>
+			<tr>
+					<td>初相位</td>
+					<td>$\varphi$</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>有效值：$U = U_m/\sqrt{2} \approx 0.707U_m$</li>
+<li>工频 50Hz：$\omega = 314$ rad/s</li>
+</ul>
+<h2 id="42-正弦量的相量表示法-">4.2 正弦量的相量表示法 🔥🔥🔥</h2>
+<ul>
+<li><strong>相量</strong>：正弦量 $u = \sqrt{2}U\sin(\omega t+\varphi)$ → $\dot{U} = U\angle\varphi$（复数）</li>
+<li>相量 ≠ 正弦量，只是计算工具</li>
+<li>$j$ = 逆时针旋转90°（超前），$-j$ = 顺时针90°（滞后）</li>
+</ul>
+<h2 id="43-单一参数的正弦交流电路">4.3 单一参数的正弦交流电路</h2>
+<table>
+	<thead>
+			<tr>
+					<th>元件</th>
+					<th>相量关系</th>
+					<th>相位</th>
+					<th>功率</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>R</strong></td>
+					<td>$\dot{U} = R\dot{I}$</td>
+					<td>同相</td>
+					<td>P = I²R, Q=0</td>
+			</tr>
+			<tr>
+					<td><strong>L</strong></td>
+					<td>$\dot{U} = j\omega L\dot{I}$</td>
+					<td>U超前I 90°</td>
+					<td>P=0, Q=+I²X_L</td>
+			</tr>
+			<tr>
+					<td><strong>C</strong></td>
+					<td>$\dot{U} = -j\frac{1}{\omega C}\dot{I}$</td>
+					<td>U滞后I 90°</td>
+					<td>P=0, Q=−I²X_C</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>$X_L = \omega L = 2\pi fL$（感抗）</li>
+<li>$X_C = 1/(\omega C)$（容抗）</li>
+<li>直流：f=0 → X_L=0(短路)，X_C=∞(开路)</li>
+</ul>
+<h2 id="44-rlc-串联交流电路-">4.4 RLC 串联交流电路 🔥🔥🔥</h2>
+<p>$$Z = R + j(X_L - X_C) = R + jX = |Z|\angle\varphi$$</p>
+<ul>
+<li>$|Z| = \sqrt{R^2+(X_L-X_C)^2}$</li>
+<li>$\varphi = \arctan\frac{X_L-X_C}{R}$</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>$X_L$ vs $X_C$</th>
+					<th>性质</th>
+					<th>相位</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>$X_L &gt; X_C$</td>
+					<td>感性</td>
+					<td>电流<strong>滞后</strong>电压</td>
+			</tr>
+			<tr>
+					<td>$X_L &lt; X_C$</td>
+					<td>容性</td>
+					<td>电流<strong>超前</strong>电压</td>
+			</tr>
+			<tr>
+					<td>$X_L = X_C$</td>
+					<td>谐振</td>
+					<td>同相</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="45-阻抗的串并联-">4.5 阻抗的串并联 🔥</h2>
+<ul>
+<li>串联：$Z_{eq} = Z_1 + Z_2 + \cdots$</li>
+<li>并联：$Y_{eq} = Y_1 + Y_2 + \cdots$（$Y=1/Z$）</li>
+<li>两个并联：$Z_{eq} = \frac{Z_1 Z_2}{Z_1+Z_2}$</li>
+</ul>
+<h2 id="46-谐振电路-">4.6 谐振电路 🔥🔥🔥🔥🔥</h2>
+<h3 id="谐振条件">谐振条件</h3>
+<p>$X_L = X_C$，即 $\omega L = 1/(\omega C)$</p>
+<h3 id="谐振频率">谐振频率</h3>
+<p>$$f_0 = \frac{1}{2\pi\sqrt{LC}}$$</p>
+<h3 id="串联谐振电压谐振">串联谐振（电压谐振）</h3>
+<table>
+	<thead>
+			<tr>
+					<th>特性</th>
+					<th>谐振时</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>$Z_0$</td>
+					<td>= R（<strong>最小</strong>）</td>
+			</tr>
+			<tr>
+					<td>$I_0$</td>
+					<td>= U/R（<strong>最大</strong>）</td>
+			</tr>
+			<tr>
+					<td>$U_L, U_C$</td>
+					<td>= QU（Q倍电源电压！）</td>
+			</tr>
+			<tr>
+					<td>Q</td>
+					<td>$Q = \omega_0 L/R$</td>
+			</tr>
+			<tr>
+					<td>BW</td>
+					<td>$f_0/Q$</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="并联谐振电流谐振">并联谐振（电流谐振）</h3>
+<table>
+	<thead>
+			<tr>
+					<th>特性</th>
+					<th>谐振时</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>$Z_0$</td>
+					<td>最大</td>
+			</tr>
+			<tr>
+					<td>$I_0$</td>
+					<td>最小</td>
+			</tr>
+			<tr>
+					<td>支路电流</td>
+					<td>= QI₀（Q倍总电流）</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="47-功率-">4.7 功率 🔥🔥🔥</h2>
+<table>
+	<thead>
+			<tr>
+					<th>功率</th>
+					<th>公式</th>
+					<th>单位</th>
+					<th><strong>守恒？</strong></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>P（有功）</td>
+					<td>$UI\cos\varphi$</td>
+					<td>W</td>
+					<td>✅ 守恒</td>
+			</tr>
+			<tr>
+					<td>Q（无功）</td>
+					<td>$UI\sin\varphi$</td>
+					<td>var</td>
+					<td>✅ 守恒</td>
+			</tr>
+			<tr>
+					<td>S（视在）</td>
+					<td>$UI = \sqrt{P^2+Q^2}$</td>
+					<td>VA</td>
+					<td>❌ <strong>不守恒</strong></td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>功率因数：$\cos\varphi = P/S$</li>
+<li>提高方法：并联电容器</li>
+</ul>
+<h2 id="71-半导体基础知识">7.1 半导体基础知识</h2>
+<h3 id="本征半导体">本征半导体</h3>
+<ul>
+<li>纯净硅(Si)或锗(Ge)单晶体</li>
+<li>本征激发 → 自由电子 + 空穴对</li>
+</ul>
+<h3 id="杂质半导体">杂质半导体</h3>
+<table>
+	<thead>
+			<tr>
+					<th>类型</th>
+					<th>掺入</th>
+					<th>多子</th>
+					<th>少子</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>N型</td>
+					<td>5价(磷P)</td>
+					<td>自由电子</td>
+					<td>空穴</td>
+			</tr>
+			<tr>
+					<td>P型</td>
+					<td>3价(硼B)</td>
+					<td>空穴</td>
+					<td>自由电子</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="72-pn-结-">7.2 PN 结 🔥🔥</h2>
+<h3 id="形成">形成</h3>
+<p>P型和N型接触 → 扩散运动 → 空间电荷区（耗尽层）→ 内建电场 → 动态平衡</p>
+<h3 id="单向导电性">单向导电性</h3>
+<table>
+	<thead>
+			<tr>
+					<th>偏置</th>
+					<th>耗尽层</th>
+					<th>电流</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>正向（P+，N−）</td>
+					<td>变薄</td>
+					<td>大</td>
+			</tr>
+			<tr>
+					<td>反向（P−，N+）</td>
+					<td>变厚</td>
+					<td>极小</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>正向导通：硅≈0.7V，锗≈0.3V</li>
+<li>反向饱和电流 $I_S$：温度每升10°C约翻倍</li>
+</ul>
+<h2 id="73-半导体二极管">7.3 半导体二极管</h2>
+<h3 id="伏安特性">伏安特性</h3>
+<table>
+	<thead>
+			<tr>
+					<th>区域</th>
+					<th>条件</th>
+					<th>特征</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>死区</td>
+					<td>0 &lt; U &lt; 0.5V(硅)</td>
+					<td>i≈0</td>
+			</tr>
+			<tr>
+					<td>正向导通</td>
+					<td>U &gt; 0.5V</td>
+					<td>i呈指数增长</td>
+			</tr>
+			<tr>
+					<td>反向截止</td>
+					<td>−U_BR &lt; U &lt; 0</td>
+					<td>i≈−I_S</td>
+			</tr>
+			<tr>
+					<td>击穿</td>
+					<td>U &lt; −U_BR</td>
+					<td>i急剧增大</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="二极管电路分析">二极管电路分析</h3>
+<ul>
+<li>理想模型：导通 U_D=0，截止 I_D=0</li>
+<li>恒压降模型：导通 U_D=0.7V(硅)</li>
+</ul>
+<h2 id="74-稳压二极管-">7.4 稳压二极管 🔥🔥🔥🔥🔥</h2>
+<ul>
+<li><strong>工作在反向击穿区！</strong></li>
+<li>外加反向电压 ≥ U_Z → 端电压稳定在 U_Z</li>
+<li><strong>必须串联限流电阻 R</strong></li>
+<li>动态电阻 $r_Z = \Delta U_Z/\Delta I_Z$，越小越好</li>
+</ul>
+<h3 id="稳压电路分析">稳压电路分析</h3>
+<pre tabindex="0"><code>U_i → R(限流) → D_Z(稳压管,反向) ∥ R_L(负载)
+</code></pre><p><strong>分析步骤</strong>：</p>
+<ol>
+<li>确认 $U_i &gt; U_Z$（够击穿）</li>
+<li>$U_O = U_Z$</li>
+<li>$I_R = (U_i-U_Z)/R$，$I_L = U_Z/R_L$，$I_Z = I_R-I_L$</li>
+<li>检查 $I_{Zmin} \leq I_Z \leq I_{Zmax}$</li>
+</ol>
+<h2 id="75-晶体管bjt">7.5 晶体管（BJT）</h2>
+<h3 id="放大条件">放大条件</h3>
+<table>
+	<thead>
+			<tr>
+					<th>结</th>
+					<th>NPN放大</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>发射结</td>
+					<td>正偏</td>
+			</tr>
+			<tr>
+					<td>集电结</td>
+					<td>反偏</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="三个工作区">三个工作区</h3>
+<table>
+	<thead>
+			<tr>
+					<th>区</th>
+					<th>发射结</th>
+					<th>集电结</th>
+					<th>I_C 与 I_B</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>放大</strong></td>
+					<td>正偏</td>
+					<td>反偏</td>
+					<td>$I_C = \beta I_B$</td>
+			</tr>
+			<tr>
+					<td>饱和</td>
+					<td>正偏</td>
+					<td>正偏</td>
+					<td>$I_C &lt; \beta I_B$</td>
+			</tr>
+			<tr>
+					<td>截止</td>
+					<td>反偏</td>
+					<td>反偏</td>
+					<td>$I_C \approx 0$</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="三种组态">三种组态</h3>
+<table>
+	<thead>
+			<tr>
+					<th>组态</th>
+					<th>电压增益</th>
+					<th>输入阻抗</th>
+					<th>特点</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>共射(CE)</td>
+					<td>大(反相)</td>
+					<td>中</td>
+					<td>最常用</td>
+			</tr>
+			<tr>
+					<td>共集(CC/射随)</td>
+					<td>≈1(同相)</td>
+					<td>大</td>
+					<td>阻抗变换</td>
+			</tr>
+			<tr>
+					<td>共基(CB)</td>
+					<td>大(同相)</td>
+					<td>小</td>
+					<td>高频用</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="76-场效应管-fet">7.6 场效应管 (FET)</h2>
+<h3 id="与-bjt-对比">与 BJT 对比</h3>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>BJT</th>
+					<th>FET</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>控制</td>
+					<td>电流($I_B$)</td>
+					<td><strong>电压</strong>($U_{GS}$)</td>
+			</tr>
+			<tr>
+					<td>输入阻抗</td>
+					<td>kΩ</td>
+					<td><strong>10⁹~10¹⁴Ω</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p>分类：JFET（结型）、MOSFET（绝缘栅型，增强型/耗尽型）</p>
+<h2 id="77-特殊二极管">7.7 特殊二极管</h2>
+<table>
+	<thead>
+			<tr>
+					<th>类型</th>
+					<th>特点</th>
+					<th>应用</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>发光二极管(LED)</td>
+					<td>正向导通发光</td>
+					<td>指示灯</td>
+			</tr>
+			<tr>
+					<td>光电二极管</td>
+					<td>光照产生光电流</td>
+					<td>光检测</td>
+			</tr>
+			<tr>
+					<td>光耦合器</td>
+					<td>电-光-电隔离</td>
+					<td>信号隔离</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="考试重点速查">考试重点速查</h2>
+<table>
+	<thead>
+			<tr>
+					<th>知识点</th>
+					<th>频率</th>
+					<th>题型</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>戴维南定理</td>
+					<td>⭐⭐⭐⭐⭐</td>
+					<td>大题</td>
+			</tr>
+			<tr>
+					<td>三要素法</td>
+					<td>⭐⭐⭐⭐⭐</td>
+					<td>大题</td>
+			</tr>
+			<tr>
+					<td>串联/并联谐振</td>
+					<td>⭐⭐⭐⭐⭐</td>
+					<td>计算+概念</td>
+			</tr>
+			<tr>
+					<td>稳压管电路分析</td>
+					<td>⭐⭐⭐⭐⭐</td>
+					<td>小题+计算</td>
+			</tr>
+			<tr>
+					<td>功率性质（P/Q/S守恒）</td>
+					<td>⭐⭐⭐⭐</td>
+					<td>概念</td>
+			</tr>
+			<tr>
+					<td>叠加定理</td>
+					<td>⭐⭐⭐⭐</td>
+					<td>计算</td>
+			</tr>
+			<tr>
+					<td>电源等效变换</td>
+					<td>⭐⭐⭐⭐</td>
+					<td>计算</td>
+			</tr>
+			<tr>
+					<td>KCL/KVL</td>
+					<td>⭐⭐⭐⭐</td>
+					<td>基础</td>
+			</tr>
+			<tr>
+					<td>电位计算</td>
+					<td>⭐⭐⭐</td>
+					<td>基础</td>
+			</tr>
+			<tr>
+					<td>相量法</td>
+					<td>⭐⭐⭐</td>
+					<td>计算</td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</article>
+<div class="text-center mt-8">
+  <a href="/" class="text-white/40 hover:text-white/70 transition-colors text-sm">&larr; Back to Home</a>
+</div>
+
+
+<div class="glass-card !p-6 mt-8">
+  <script src="https://giscus.app/client.js"
+    data-repo="yahoofunny/blog"
+    data-repo-id="R_kgDOS56yEA"
+    data-category="General"
+    data-category-id="DIC_kwDOS56yEM4DABSb"
+    data-mapping="pathname"
+    data-theme="dark_dimmed"
+    data-lang="zh-CN"
+    crossorigin="anonymous" async>
+  </script>
+</div>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="relative z-10 flex justify-center items-center gap-3 text-white/40 text-xs py-8">
+    <a href="mailto:bingtao2077@gmail.com" class="hover:text-white/60 transition-colors" title="Email">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 4-10 8L2 4"/></svg>
+    </a>
+    <span>|</span>
+    <a href="https://www.zhihu.com/people/liu-run-run-28" target="_blank" class="hover:text-white/60 transition-colors">知乎</a>
+    <span>— bt&#39;s Blog &copy; 2026</span>
+  </footer>
+
+  <script>
+    window._toggleSidebar=function(){
+      var s=document.getElementById('sidebar-mobile');
+      var o=document.getElementById('sidebar-overlay');
+      var i=document.getElementById('sb-icon');
+      var open=s&&s.style.transform==='translateX(0px)';
+      if(open){if(s)s.style.transform='translateX(-100%)';if(o)o.classList.add('hidden');if(i)i.innerHTML='<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'}
+      else{if(s)s.style.transform='translateX(0)';if(o)o.classList.remove('hidden');if(i)i.innerHTML='<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'}
+    };
+    document.addEventListener('DOMContentLoaded',function(){
+      var s=document.getElementById('sidebar');
+      var mc=document.getElementById('sidebar-content');
+      if(s&&mc)mc.innerHTML=s.innerHTML;
+      var o=document.getElementById('sidebar-overlay');
+      if(o)o.addEventListener('click',window._toggleSidebar);
+    });
+  </script>
+</body>
+</html>

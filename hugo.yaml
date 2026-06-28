@@ -1,0 +1,16 @@
+baseURL: https://bingtao.xyz/
+locale: zh-CN
+title: bt's Blog
+enableRobotsTXT: true
+
+markup:
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+  goldmark:
+    renderer:
+      unsafe: true
+
+params:
+  author: bt
+  description: 技术博客

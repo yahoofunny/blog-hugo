@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="glass-card !p-8 md:!p-12">
+  <header class="mb-10">
+    <h1 class="text-3xl md:text-4xl font-bold mb-3">{{ .Title }}</h1>
+    <p class="text-white/40 text-sm uppercase tracking-wider">{{ .Date.Format "2006-01-02" }}</p>
+  </header>
+  <div class="prose max-w-none">
+    {{ .Content }}
+  </div>
+</article>
+<div class="text-center mt-8">
+  <a href="/" class="text-white/40 hover:text-white/70 transition-colors text-sm">&larr; Back to Home</a>
+</div>
+
+<!-- Giscus -->
+<div class="glass-card !p-6 mt-8">
+  <script src="https://giscus.app/client.js"
+    data-repo="yahoofunny/blog"
+    data-repo-id="R_kgDOS56yEA"
+    data-category="General"
+    data-category-id="DIC_kwDOS56yEM4DABSb"
+    data-mapping="pathname"
+    data-theme="dark_dimmed"
+    data-lang="zh-CN"
+    crossorigin="anonymous" async>
+  </script>
+</div>
+{{ end }}

@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=4323&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>数据结构 —— 排序（Sort）完整教程 • bt&#39;s Blog</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <script src="/clawd-pet.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body class="spacex-body min-h-screen text-white">
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="/spacex.mp4" type="video/mp4"/>
+    </video>
+  </div>
+  <div class="video-overlay"></div>
+
+  <header class="glass-header">
+    <div class="max-w-7xl mx-auto px-6 flex items-center h-16">
+      <button id="sidebar-btn" class="text-white/70 hover:text-white mr-4" aria-label="Toggle sidebar" onclick="window._toggleSidebar()">
+        <svg id="sb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="/" class="text-lg font-bold tracking-wider uppercase">bt&#39;s Blog</a>
+      <nav class="flex gap-4 text-sm ml-auto items-center">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/radio/" class="nav-link">Gadgets</a>
+        <a href="https://github.com/yahoofunny/liquid-glasses-template-for-blog" target="_blank" class="nav-link opacity-70 hover:opacity-100" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16">
+    <div class="flex gap-8">
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
+      <aside id="sidebar-mobile" class="fixed top-0 left-0 h-full w-72 z-50 -translate-x-full transition-transform duration-300 bg-black/90 backdrop-blur-xl border-r border-white/10 p-6 pt-20 overflow-y-auto lg:hidden">
+        <div id="sidebar-content"></div>
+      </aside>
+
+      <aside id="sidebar" class="w-64 shrink-0 hidden md:block">
+        <div class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto space-y-6">
+          
+          <div class="glass-card !p-4">
+            <h3 class="text-xs font-semibold text-white/50 uppercase tracking-widest mb-3">On This Page</h3>
+            <nav class="text-xs space-y-1">
+              <nav id="TableOfContents">
+  <ul>
+    <li><a href="#目录">目录</a></li>
+    <li><a href="#1-基本概念">1. 基本概念</a>
+      <ul>
+        <li><a href="#11-排序的定义">1.1 排序的定义</a></li>
+        <li><a href="#12-排序的分类">1.2 排序的分类</a></li>
+        <li><a href="#13-稳定性-">1.3 稳定性 ★</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-插入排序">2. 插入排序</a>
+      <ul>
+        <li><a href="#21-直接插入排序">2.1 直接插入排序</a></li>
+        <li><a href="#22-折半插入排序">2.2 折半插入排序</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-希尔排序">3. 希尔排序</a>
+      <ul>
+        <li><a href="#31-核心思想-">3.1 核心思想 ★</a></li>
+        <li><a href="#32-过程示意">3.2 过程示意</a></li>
+        <li><a href="#33-算法实现c-语言">3.3 算法实现（C 语言）</a></li>
+        <li><a href="#34-增量序列">3.4 增量序列</a></li>
+        <li><a href="#35-性质">3.5 性质</a></li>
+        <li><a href="#36-希尔排序-vs-插入排序">3.6 希尔排序 vs 插入排序</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-冒泡排序">4. 冒泡排序</a>
+      <ul>
+        <li><a href="#41-基本思想">4.1 基本思想</a></li>
+        <li><a href="#42-算法实现c-语言">4.2 算法实现（C 语言）</a></li>
+        <li><a href="#43-性能分析">4.3 性能分析</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-快速排序-">5. 快速排序 ★★★</a>
+      <ul>
+        <li><a href="#51-基本思想">5.1 基本思想</a></li>
+        <li><a href="#52-一趟划分核心操作">5.2 一趟划分（核心操作）</a></li>
+        <li><a href="#53-递归实现">5.3 递归实现</a></li>
+        <li><a href="#54-性能分析">5.4 性能分析</a></li>
+        <li><a href="#55-优化方法">5.5 优化方法</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-简单选择排序">6. 简单选择排序</a>
+      <ul>
+        <li><a href="#61-基本思想">6.1 基本思想</a></li>
+        <li><a href="#62-算法实现c-语言">6.2 算法实现（C 语言）</a></li>
+        <li><a href="#63-性能分析">6.3 性能分析</a></li>
+      </ul>
+    </li>
+    <li><a href="#7-堆排序">7. 堆排序</a>
+      <ul>
+        <li><a href="#71-堆的定义-">7.1 堆的定义 ★</a></li>
+        <li><a href="#72-核心操作">7.2 核心操作</a></li>
+        <li><a href="#73-堆调整核心">7.3 堆调整（核心）</a></li>
+        <li><a href="#74-建堆与排序">7.4 建堆与排序</a></li>
+        <li><a href="#75-堆排序过程示意">7.5 堆排序过程示意</a></li>
+        <li><a href="#76-性能分析">7.6 性能分析</a></li>
+        <li><a href="#77-堆的插入与删除">7.7 堆的插入与删除</a></li>
+      </ul>
+    </li>
+    <li><a href="#8-归并排序">8. 归并排序</a>
+      <ul>
+        <li><a href="#81-基本思想">8.1 基本思想</a></li>
+        <li><a href="#82-合并两个有序子表">8.2 合并两个有序子表</a></li>
+        <li><a href="#83-递归实现">8.3 递归实现</a></li>
+        <li><a href="#84-性能分析">8.4 性能分析</a></li>
+      </ul>
+    </li>
+    <li><a href="#9-基数排序">9. 基数排序</a>
+      <ul>
+        <li><a href="#91-基本思想">9.1 基本思想</a></li>
+        <li><a href="#92-lsd最低位优先过程">9.2 LSD（最低位优先）过程</a></li>
+        <li><a href="#92-性能分析">9.2 性能分析</a></li>
+      </ul>
+    </li>
+    <li><a href="#10-各种排序对比总结-">10. 各种排序对比总结 ★★★</a>
+      <ul>
+        <li><a href="#101-选排序方法的依据-">10.1 选排序方法的依据 ★</a></li>
+        <li><a href="#102-记忆技巧">10.2 记忆技巧</a></li>
+      </ul>
+    </li>
+    <li><a href="#11-考试重点题型">11. 考试重点题型</a>
+      <ul>
+        <li><a href="#题型一手工模拟排序过程-">题型一：手工模拟排序过程 ★★★</a></li>
+        <li><a href="#题型二判断排序稳定性">题型二：判断排序稳定性</a></li>
+        <li><a href="#题型三时间复杂度分析">题型三：时间复杂度分析</a></li>
+        <li><a href="#题型四堆的调整">题型四：堆的调整</a></li>
+        <li><a href="#题型五基数和归并的特殊问题">题型五：基数和归并的特殊问题</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+            </nav>
+          </div>
+          
+          <div class="glass-card !p-4">
+            <h3 class="text-xs font-semibold text-white/50 uppercase tracking-widest mb-3">All Posts</h3>
+            <ul class="space-y-0.5">
+              
+              <li><a href="/posts/%E7%94%B5%E8%B7%AF%E6%A8%A1%E7%94%B5-%E5%AE%8C%E6%95%B4%E5%A4%8D%E4%B9%A0/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">电路与模拟电子技术 — 完整复习笔记</a></li>
+              
+              <li><a href="/posts/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E6%8E%92%E5%BA%8F-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B/" class="block text-xs py-1 transition-colors truncate text-white font-semibold">数据结构 —— 排序（Sort）完整教程</a></li>
+              
+              <li><a href="/posts/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E6%9F%A5%E6%89%BE-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">数据结构 —— 查找（Search）完整教程</a></li>
+              
+              <li><a href="/posts/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95%E6%95%99%E7%A8%8B/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">数据结构与算法完整教程</a></li>
+              
+              <li><a href="/posts/%E9%9A%8F%E7%AC%94/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">随笔</a></li>
+              
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main" class="flex-1 min-w-0 pb-16">
+        
+<article class="glass-card !p-8 md:!p-12">
+  <header class="mb-10">
+    <h1 class="text-3xl md:text-4xl font-bold mb-3">数据结构 —— 排序（Sort）完整教程</h1>
+    <p class="text-white/40 text-sm uppercase tracking-wider">2026-06-24</p>
+  </header>
+  <div class="prose max-w-none">
+    <blockquote>
+<p>面向考试 / 期末考试，涵盖排序章节全部核心知识点</p>
+</blockquote>
+<hr>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#1-%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5">基本概念</a></li>
+<li><a href="#2-%E6%8F%92%E5%85%A5%E6%8E%92%E5%BA%8F">插入排序</a></li>
+<li><a href="#3-%E5%B8%8C%E5%B0%94%E6%8E%92%E5%BA%8F">希尔排序</a></li>
+<li><a href="#4-%E5%86%92%E6%B3%A1%E6%8E%92%E5%BA%8F">冒泡排序</a></li>
+<li><a href="#5-%E5%BF%AB%E9%80%9F%E6%8E%92%E5%BA%8F">快速排序</a></li>
+<li><a href="#6-%E7%AE%80%E5%8D%95%E9%80%89%E6%8B%A9%E6%8E%92%E5%BA%8F">简单选择排序</a></li>
+<li><a href="#7-%E5%A0%86%E6%8E%92%E5%BA%8F">堆排序</a></li>
+<li><a href="#8-%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F">归并排序</a></li>
+<li><a href="#9-%E5%9F%BA%E6%95%B0%E6%8E%92%E5%BA%8F">基数排序</a></li>
+<li><a href="#10-%E5%90%84%E7%A7%8D%E6%8E%92%E5%BA%8F%E5%AF%B9%E6%AF%94%E6%80%BB%E7%BB%93">各种排序对比总结</a></li>
+<li><a href="#11-%E8%80%83%E8%AF%95%E9%87%8D%E7%82%B9%E9%A2%98%E5%9E%8B">考试重点题型</a></li>
+</ol>
+<hr>
+<h2 id="1-基本概念">1. 基本概念</h2>
+<h3 id="11-排序的定义">1.1 排序的定义</h3>
+<p>将一组无序的记录序列调整为按关键字有序的序列。</p>
+<h3 id="12-排序的分类">1.2 排序的分类</h3>
+<table>
+	<thead>
+			<tr>
+					<th>分类维度</th>
+					<th>类型</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>稳定性</strong></td>
+					<td>稳定排序 / 不稳定排序</td>
+			</tr>
+			<tr>
+					<td><strong>存储介质</strong></td>
+					<td>内部排序（内存）/ 外部排序（外存）</td>
+			</tr>
+			<tr>
+					<td><strong>基本操作</strong></td>
+					<td>比较类 / 非比较类（基数排序）</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="13-稳定性-">1.3 稳定性 ★</h3>
+<p><strong>稳定排序</strong>：相同关键字的记录在排序后相对位置不变。</p>
+<table>
+	<thead>
+			<tr>
+					<th>稳定的排序</th>
+					<th>不稳定的排序</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>直接插入、冒泡、归并、基数</td>
+					<td>希尔、简单选择、快速、堆</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>记忆口诀</strong>：不稳定的——<strong>&ldquo;希尔快选堆&rdquo;</strong>（希尔排序、快速排序、选择排序、堆排序）</p>
+</blockquote>
+<hr>
+<h2 id="2-插入排序">2. 插入排序</h2>
+<h3 id="21-直接插入排序">2.1 直接插入排序</h3>
+<p><strong>思想</strong>：将待排序记录逐个插入到已排好序的序列中。</p>
+<p>类似于打牌时摸牌、插牌的过程。</p>
+<pre tabindex="0"><code>初始：    [5]  2  8  1  9
+第1趟：   [2  5]  8  1  9     ← 2 插入到 5 前面
+第2趟：   [2  5  8]  1  9     ← 8 比 5 大，在末尾
+第3趟：   [1  2  5  8]  9     ← 1 插入到最前面
+第4趟：   [1  2  5  8  9]     ← 9 比 8 大，在末尾
+</code></pre><p><strong>算法实现（C 语言）</strong>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">InsertSort</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> n) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> i, j, temp;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (i <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>; i <span style="color:#f92672">&lt;</span> n; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (a[i] <span style="color:#f92672">&lt;</span> a[i<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]) {        <span style="color:#75715e">// 当前元素比前一个小
+</span></span></span><span style="display:flex;"><span>            temp <span style="color:#f92672">=</span> a[i];             <span style="color:#75715e">// 暂存当前元素
+</span></span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> (j <span style="color:#f92672">=</span> i<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>; j <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">&amp;&amp;</span> a[j] <span style="color:#f92672">&gt;</span> temp; j<span style="color:#f92672">--</span>)
+</span></span><span style="display:flex;"><span>                a[j<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>] <span style="color:#f92672">=</span> a[j];       <span style="color:#75715e">// 大于 temp 的元素后移
+</span></span></span><span style="display:flex;"><span>            a[j<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>] <span style="color:#f92672">=</span> temp;           <span style="color:#75715e">// 插入到正确位置
+</span></span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><strong>性能分析</strong>：</p>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>最好情况（正序）</th>
+					<th>最坏情况（逆序）</th>
+					<th>平均情况</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>比较次数</td>
+					<td>$n-1$</td>
+					<td>$\frac{n(n-1)}{2}$</td>
+					<td>$O(n^2)$</td>
+			</tr>
+			<tr>
+					<td>移动次数</td>
+					<td>$0$</td>
+					<td>$\frac{n(n-1)}{2}$</td>
+					<td>$O(n^2)$</td>
+			</tr>
+			<tr>
+					<td>时间复杂度</td>
+					<td>$O(n)$</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n^2)$</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(1)$</td>
+					<td>$O(1)$</td>
+					<td>$O(1)$</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>关键性质</strong>：</p>
+<ul>
+<li><strong>稳定排序</strong> ✓</li>
+<li>适合<strong>基本有序</strong>的数据，效率接近 $O(n)$</li>
+<li>也适合<strong>数据量小</strong>的情况</li>
+</ul>
+<h3 id="22-折半插入排序">2.2 折半插入排序</h3>
+<p>在查找插入位置时使用<strong>折半查找</strong>（二分查找），减少比较次数，但<strong>移动次数不变</strong>。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">BinaryInsertSort</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> n) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> i, j, low, high, mid, temp;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (i <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>; i <span style="color:#f92672">&lt;</span> n; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>        temp <span style="color:#f92672">=</span> a[i];
+</span></span><span style="display:flex;"><span>        low <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>; high <span style="color:#f92672">=</span> i <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// 折半查找插入位置
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">while</span> (low <span style="color:#f92672">&lt;=</span> high) {
+</span></span><span style="display:flex;"><span>            mid <span style="color:#f92672">=</span> (low <span style="color:#f92672">+</span> high) <span style="color:#f92672">/</span> <span style="color:#ae81ff">2</span>;
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (a[mid] <span style="color:#f92672">&gt;</span> temp)
+</span></span><span style="display:flex;"><span>                high <span style="color:#f92672">=</span> mid <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>                low <span style="color:#f92672">=</span> mid <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// 移动元素
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> (j <span style="color:#f92672">=</span> i <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>; j <span style="color:#f92672">&gt;=</span> low; j<span style="color:#f92672">--</span>)
+</span></span><span style="display:flex;"><span>            a[j<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>] <span style="color:#f92672">=</span> a[j];
+</span></span><span style="display:flex;"><span>        a[low] <span style="color:#f92672">=</span> temp;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><table>
+	<thead>
+			<tr>
+					<th>对比</th>
+					<th>直接插入</th>
+					<th>折半插入</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>比较次数</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n\log n)$</td>
+			</tr>
+			<tr>
+					<td>移动次数</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n^2)$（不变）</td>
+			</tr>
+			<tr>
+					<td>时间复杂度</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n^2)$（仍为 $O(n^2)$）</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="3-希尔排序">3. 希尔排序</h2>
+<blockquote>
+<p><strong>希尔排序 = 插入排序 + 增量分组。本质上是插入排序的改进！</strong></p>
+</blockquote>
+<h3 id="31-核心思想-">3.1 核心思想 ★</h3>
+<p>直接插入排序在<strong>基本有序</strong>时效率高（$O(n)$），在<strong>数据量小</strong>时也高效。</p>
+<p>希尔排序利用这两点：</p>
+<ol>
+<li>将序列分成若干<strong>增量间隔</strong>的子序列</li>
+<li>对每个子序列进行<strong>直接插入排序</strong></li>
+<li>不断缩小增量，直到增量为 1（此时就是普通的直接插入排序，但数据已基本有序）</li>
+</ol>
+<h3 id="32-过程示意">3.2 过程示意</h3>
+<pre tabindex="0"><code>原序列： 49  38  65  97  76  13  27  49  55  04
+增量 d=5（每隔5个一组）：
+        49 ─────────── 13                    → [13, 49]
+            38 ─────────── 27                → [27, 38]
+                65 ─────────── 49            → [49, 65]
+                    97 ─────────── 55        → [55, 97]
+                        76 ─────────── 04    → [04, 76]
+结果：   13  27  49  55  04  49  38  65  97  76
+
+增量 d=3（每隔3个一组）：
+        13 ───── 55 ───── 38 ───── 76        → [13, 38, 55, 76]
+            27 ───── 04 ───── 65             → [04, 27, 65]
+                49 ───── 49 ───── 97         → [49, 49, 97]
+结果：   13  04  49  38  27  49  55  65  97  76
+
+增量 d=1（普通插入排序）：
+        （此时序列已基本有序，插入排序效率极高）
+结果：   04  13  27  38  49  49  55  65  76  97
+</code></pre><h3 id="33-算法实现c-语言">3.3 算法实现（C 语言）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">ShellSort</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> n) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> d, i, j, temp;
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// 增量序列：每次除以 2
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (d <span style="color:#f92672">=</span> n <span style="color:#f92672">/</span> <span style="color:#ae81ff">2</span>; d <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">1</span>; d <span style="color:#f92672">/=</span> <span style="color:#ae81ff">2</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// 对每个子序列做直接插入排序
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> (i <span style="color:#f92672">=</span> d; i <span style="color:#f92672">&lt;</span> n; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (a[i] <span style="color:#f92672">&lt;</span> a[i<span style="color:#f92672">-</span>d]) {
+</span></span><span style="display:flex;"><span>                temp <span style="color:#f92672">=</span> a[i];
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> (j <span style="color:#f92672">=</span> i <span style="color:#f92672">-</span> d; j <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">&amp;&amp;</span> a[j] <span style="color:#f92672">&gt;</span> temp; j <span style="color:#f92672">-=</span> d)
+</span></span><span style="display:flex;"><span>                    a[j<span style="color:#f92672">+</span>d] <span style="color:#f92672">=</span> a[j];
+</span></span><span style="display:flex;"><span>                a[j<span style="color:#f92672">+</span>d] <span style="color:#f92672">=</span> temp;
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="34-增量序列">3.4 增量序列</h3>
+<table>
+	<thead>
+			<tr>
+					<th>增量序列</th>
+					<th>公式</th>
+					<th>最坏时间复杂度</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Shell 原始</td>
+					<td>$d_k = \lfloor n/2^k \rfloor$</td>
+					<td>$O(n^2)$</td>
+			</tr>
+			<tr>
+					<td>Hibbard</td>
+					<td>$d_k = 2^k - 1$（1, 3, 7, 15&hellip;）</td>
+					<td>$O(n^{1.5})$</td>
+			</tr>
+			<tr>
+					<td>Sedgewick</td>
+					<td>1, 5, 19, 41, 109&hellip;</td>
+					<td>$O(n^{4/3})$</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>考试一般用 Shell 原始增量（每次折半）。</p>
+</blockquote>
+<h3 id="35-性质">3.5 性质</h3>
+<table>
+	<thead>
+			<tr>
+					<th>性质</th>
+					<th>值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>时间复杂度</td>
+					<td>约 $O(n^{1.3}) \sim O(n^2)$，依赖于增量序列</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(1)$</td>
+			</tr>
+			<tr>
+					<td><strong>稳定性</strong></td>
+					<td><strong>不稳定</strong>（相同关键字可能被分到不同子序列）</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="36-希尔排序-vs-插入排序">3.6 希尔排序 vs 插入排序</h3>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>插入排序</th>
+					<th>希尔排序</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>基本操作</td>
+					<td>逐个比较移动</td>
+					<td>跳跃式比较移动</td>
+			</tr>
+			<tr>
+					<td>初始有序性</td>
+					<td>无要求</td>
+					<td>利用逐步有序</td>
+			</tr>
+			<tr>
+					<td>稳定性</td>
+					<td><strong>稳定</strong></td>
+					<td><strong>不稳定</strong></td>
+			</tr>
+			<tr>
+					<td>效率</td>
+					<td>$O(n^2)$</td>
+					<td>约 $O(n^{1.3})$</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>结论</strong>：希尔排序是插入排序在<strong>大数据量</strong>下的改进版本，用小增量的多次排序换取整体效率提升。</p>
+</blockquote>
+<hr>
+<h2 id="4-冒泡排序">4. 冒泡排序</h2>
+<h3 id="41-基本思想">4.1 基本思想</h3>
+<p>从后往前（或从前往后）两两比较相邻元素，若逆序则交换，每一趟确定一个最值的位置。</p>
+<pre tabindex="0"><code>原序列： 49  38  65  97  76  13  27  49
+
+第1趟：（从后往前冒）
+  49↔38 → 38  49  65  97  76  13  27  49  （38冒到最前面）
+  结果：[13]  38  49  65  97  76  27  49    ← 13 确定
+
+第2趟：
+  结果：[13  27]  38  49  65  97  76  49    ← 27 确定
+
+...
+最终：[13  27  38  49  49  65  76  97]
+</code></pre><h3 id="42-算法实现c-语言">4.2 算法实现（C 语言）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">BubbleSort</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> n) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> i, j, temp;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> flag;  <span style="color:#75715e">// 标记本趟是否发生交换
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (i <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>; i <span style="color:#f92672">&lt;</span> n <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>        flag <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> (j <span style="color:#f92672">=</span> n <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>; j <span style="color:#f92672">&gt;</span> i; j<span style="color:#f92672">--</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (a[j<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>] <span style="color:#f92672">&gt;</span> a[j]) {    <span style="color:#75715e">// 逆序则交换
+</span></span></span><span style="display:flex;"><span>                temp <span style="color:#f92672">=</span> a[j];
+</span></span><span style="display:flex;"><span>                a[j] <span style="color:#f92672">=</span> a[j<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>];
+</span></span><span style="display:flex;"><span>                a[j<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>] <span style="color:#f92672">=</span> temp;
+</span></span><span style="display:flex;"><span>                flag <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (flag <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>)  <span style="color:#75715e">// 没有交换 → 已经有序
+</span></span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="43-性能分析">4.3 性能分析</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>最好（正序）</th>
+					<th>最坏（逆序）</th>
+					<th>平均</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>比较次数</td>
+					<td>$n-1$</td>
+					<td>$\frac{n(n-1)}{2}$</td>
+					<td>$O(n^2)$</td>
+			</tr>
+			<tr>
+					<td>交换次数</td>
+					<td>$0$</td>
+					<td>$\frac{n(n-1)}{2}$</td>
+					<td>$O(n^2)$</td>
+			</tr>
+			<tr>
+					<td>时间复杂度</td>
+					<td>$O(n)$</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n^2)$</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(1)$</td>
+					<td></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><strong>稳定排序</strong> ✓（相同值不会交换）</li>
+</ul>
+<hr>
+<h2 id="5-快速排序-">5. 快速排序 ★★★</h2>
+<blockquote>
+<p>基于<strong>分治法</strong>，是内部排序中平均性能最优的算法。</p>
+</blockquote>
+<h3 id="51-基本思想">5.1 基本思想</h3>
+<ol>
+<li>从序列中选一个元素作为<strong>枢轴（pivot）</strong></li>
+<li><strong>划分</strong>：将序列分为两部分——左边全部 ≤ pivot，右边全部 ≥ pivot</li>
+<li>递归地对左右两部分排序</li>
+</ol>
+<pre tabindex="0"><code>原序列： 49  38  65  97  76  13  27  49
+                               ↑
+                            pivot=49
+
+一趟划分后：
+        [27  38  13]  49  [76  97  65  49]
+         左边 ≤ 49          右边 ≥ 49
+
+递归对左右排序...
+最终：[13  27  38  49  49  65  76  97]
+</code></pre><h3 id="52-一趟划分核心操作">5.2 一趟划分（核心操作）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">Partition</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> low, <span style="color:#66d9ef">int</span> high) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> pivot <span style="color:#f92672">=</span> a[low];  <span style="color:#75715e">// 选第一个元素为枢轴
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> (low <span style="color:#f92672">&lt;</span> high) {
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// high 向左找比 pivot 小的
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">while</span> (low <span style="color:#f92672">&lt;</span> high <span style="color:#f92672">&amp;&amp;</span> a[high] <span style="color:#f92672">&gt;=</span> pivot)
+</span></span><span style="display:flex;"><span>            high<span style="color:#f92672">--</span>;
+</span></span><span style="display:flex;"><span>        a[low] <span style="color:#f92672">=</span> a[high];   <span style="color:#75715e">// 将此小的移到左边
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// low 向右找比 pivot 大的
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">while</span> (low <span style="color:#f92672">&lt;</span> high <span style="color:#f92672">&amp;&amp;</span> a[low] <span style="color:#f92672">&lt;=</span> pivot)
+</span></span><span style="display:flex;"><span>            low<span style="color:#f92672">++</span>;
+</span></span><span style="display:flex;"><span>        a[high] <span style="color:#f92672">=</span> a[low];   <span style="color:#75715e">// 将此大的移到右边
+</span></span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    a[low] <span style="color:#f92672">=</span> pivot;         <span style="color:#75715e">// 枢轴归位
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> low;             <span style="color:#75715e">// 返回枢轴位置
+</span></span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="53-递归实现">5.3 递归实现</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">QuickSort</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> low, <span style="color:#66d9ef">int</span> high) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (low <span style="color:#f92672">&lt;</span> high) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">int</span> pivotPos <span style="color:#f92672">=</span> <span style="color:#a6e22e">Partition</span>(a, low, high);
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">QuickSort</span>(a, low, pivotPos <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>);   <span style="color:#75715e">// 递归左半部分
+</span></span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">QuickSort</span>(a, pivotPos <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>, high);  <span style="color:#75715e">// 递归右半部分
+</span></span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="54-性能分析">5.4 性能分析</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>最好</th>
+					<th>最坏</th>
+					<th>平均</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>时间复杂度</td>
+					<td>$O(n\log n)$</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n\log n)$</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(\log n)$</td>
+					<td>$O(n)$</td>
+					<td>$O(\log n)$</td>
+			</tr>
+			<tr>
+					<td>稳定性</td>
+					<td>不稳定</td>
+					<td></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><strong>最好/平均情况</strong>：每次枢轴恰好将序列<strong>均分</strong>，递归树高度 $\log n$</li>
+<li><strong>最坏情况</strong>：序列<strong>正序或逆序</strong>，每次划分出一边为空，退化为 $O(n^2)$</li>
+<li>空间复杂度来源于<strong>递归工作栈</strong></li>
+</ul>
+<h3 id="55-优化方法">5.5 优化方法</h3>
+<ul>
+<li><strong>三数取中</strong>：选 <code>low, mid, high</code> 三个位置的中位数做枢轴</li>
+<li><strong>随机选取枢轴</strong></li>
+<li>小规模时切换到<strong>插入排序</strong></li>
+</ul>
+<hr>
+<h2 id="6-简单选择排序">6. 简单选择排序</h2>
+<h3 id="61-基本思想">6.1 基本思想</h3>
+<p>每一趟从待排序元素中选出**最小（或最大）**的一个，放到已排序序列末尾。</p>
+<pre tabindex="0"><code>原序列： 49  38  65  97  76  13  27  49
+
+第1趟：在 [49 38 65 97 76 13 27 49] 中找最小 → 13，与 49 交换
+      [13]  38  65  97  76  49  27  49
+
+第2趟：在 [38 65 97 76 49 27 49] 中找最小 → 27，与 38 交换
+      [13  27]  65  97  76  49  38  49
+
+第3趟：在 [65 97 76 49 38 49] 中找最小 → 38，与 65 交换
+      [13  27  38]  97  76  49  65  49
+
+...
+最终：[13  27  38  49  49  65  76  97]
+</code></pre><h3 id="62-算法实现c-语言">6.2 算法实现（C 语言）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">SelectSort</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> n) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> i, j, min, temp;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (i <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>; i <span style="color:#f92672">&lt;</span> n <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>        min <span style="color:#f92672">=</span> i;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> (j <span style="color:#f92672">=</span> i <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>; j <span style="color:#f92672">&lt;</span> n; j<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (a[j] <span style="color:#f92672">&lt;</span> a[min])
+</span></span><span style="display:flex;"><span>                min <span style="color:#f92672">=</span> j;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (min <span style="color:#f92672">!=</span> i) {
+</span></span><span style="display:flex;"><span>            temp <span style="color:#f92672">=</span> a[i];
+</span></span><span style="display:flex;"><span>            a[i] <span style="color:#f92672">=</span> a[min];
+</span></span><span style="display:flex;"><span>            a[min] <span style="color:#f92672">=</span> temp;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="63-性能分析">6.3 性能分析</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>时间复杂度</td>
+					<td>$O(n^2)$（与初始序列无关）</td>
+			</tr>
+			<tr>
+					<td>比较次数</td>
+					<td>$\frac{n(n-1)}{2}$（固定）</td>
+			</tr>
+			<tr>
+					<td>交换次数</td>
+					<td>$0 \sim n-1$</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(1)$</td>
+			</tr>
+			<tr>
+					<td><strong>稳定性</strong></td>
+					<td><strong>不稳定</strong>（交换可能破坏相对顺序）</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>比如 <code>[5, 5, 2]</code>，第 1 趟把 2 和第一个 5 交换，两个 5 的相对位置就变了。</p>
+</blockquote>
+<hr>
+<h2 id="7-堆排序">7. 堆排序</h2>
+<h3 id="71-堆的定义-">7.1 堆的定义 ★</h3>
+<p><strong>大根堆</strong>：每个结点的值 ≥ 其左右孩子的值（<code>a[i] ≥ a[2i+1] 且 a[i] ≥ a[2i+2]</code>）</p>
+<p><strong>小根堆</strong>：每个结点的值 ≤ 其左右孩子的值</p>
+<pre tabindex="0"><code>大根堆示例：
+          97
+        /    \
+       76    65
+      /  \   / \
+     49  38 13  27
+
+数组存储：[97, 76, 65, 49, 38, 13, 27]
+</code></pre><h3 id="72-核心操作">7.2 核心操作</h3>
+<p><strong>堆排序 = 建堆 + 反复输出堆顶 + 调整堆</strong></p>
+<h3 id="73-堆调整核心">7.3 堆调整（核心）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#75715e">// 将 a[k] 为根的子树调整为大根堆
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// n 是堆的大小
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">HeapAdjust</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> k, <span style="color:#66d9ef">int</span> n) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> root <span style="color:#f92672">=</span> a[k];  <span style="color:#75715e">// 暂存根结点
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> i;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (i <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span> <span style="color:#f92672">*</span> k <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>; i <span style="color:#f92672">&lt;</span> n; i <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span> <span style="color:#f92672">*</span> i <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// i 指向左孩子
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">// 选左右孩子中较大的
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (i <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">&lt;</span> n <span style="color:#f92672">&amp;&amp;</span> a[i] <span style="color:#f92672">&lt;</span> a[i<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>])
+</span></span><span style="display:flex;"><span>            i<span style="color:#f92672">++</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// 根已经大于最大的孩子 → 调整完成
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (root <span style="color:#f92672">&gt;=</span> a[i])
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// 孩子上移
+</span></span></span><span style="display:flex;"><span>        a[k] <span style="color:#f92672">=</span> a[i];
+</span></span><span style="display:flex;"><span>        k <span style="color:#f92672">=</span> i;  <span style="color:#75715e">// 继续向下调整
+</span></span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    a[k] <span style="color:#f92672">=</span> root;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="74-建堆与排序">7.4 建堆与排序</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">HeapSort</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> n) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> i, temp;
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// 1. 建堆：从最后一个非叶结点开始调整
+</span></span></span><span style="display:flex;"><span>    <span style="color:#75715e">//    最后一个非叶结点下标 = n/2 - 1
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (i <span style="color:#f92672">=</span> n <span style="color:#f92672">/</span> <span style="color:#ae81ff">2</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>; i <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">0</span>; i<span style="color:#f92672">--</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">HeapAdjust</span>(a, i, n);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// 2. 排序：反复取出堆顶（与最后一个交换），调整堆
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (i <span style="color:#f92672">=</span> n <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>; i <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span>; i<span style="color:#f92672">--</span>) {
+</span></span><span style="display:flex;"><span>        temp <span style="color:#f92672">=</span> a[<span style="color:#ae81ff">0</span>];       <span style="color:#75715e">// 堆顶（最大值）与最后元素交换
+</span></span></span><span style="display:flex;"><span>        a[<span style="color:#ae81ff">0</span>] <span style="color:#f92672">=</span> a[i];
+</span></span><span style="display:flex;"><span>        a[i] <span style="color:#f92672">=</span> temp;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">HeapAdjust</span>(a, <span style="color:#ae81ff">0</span>, i);  <span style="color:#75715e">// 调整剩余元素为新堆
+</span></span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="75-堆排序过程示意">7.5 堆排序过程示意</h3>
+<pre tabindex="0"><code>初始序列：[49, 38, 65, 97, 76, 13, 27, 49]
+
+建堆后：  [97, 76, 65, 49, 38, 13, 27, 49]
+           ↑                     ↑
+          堆顶                 末尾
+
+第1趟：交换堆顶 97 和末尾 49，调整
+         → [76, 49, 65, 49, 38, 13, 27 | 97]
+
+第2趟：交换堆顶 76 和末尾 27，调整
+         → [65, 49, 27, 49, 38, 13 | 76, 97]
+
+...
+最终：[13, 27, 38, 49, 49, 65, 76, 97]
+</code></pre><h3 id="76-性能分析">7.6 性能分析</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>建堆时间复杂度</td>
+					<td>$O(n)$</td>
+			</tr>
+			<tr>
+					<td>每次调整</td>
+					<td>$O(\log n)$</td>
+			</tr>
+			<tr>
+					<td>总时间复杂度</td>
+					<td>$O(n\log n)$</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(1)$</td>
+			</tr>
+			<tr>
+					<td><strong>稳定性</strong></td>
+					<td><strong>不稳定</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="77-堆的插入与删除">7.7 堆的插入与删除</h3>
+<p><strong>插入</strong>：新元素放末尾，然后<strong>向上调整</strong>（与父结点比较，上浮）
+<strong>删除</strong>：用最后一个元素替换被删元素，然后<strong>向下调整</strong>（下沉）</p>
+<hr>
+<h2 id="8-归并排序">8. 归并排序</h2>
+<h3 id="81-基本思想">8.1 基本思想</h3>
+<p>将两个或两个以上的<strong>有序表</strong>合并成一个新的有序表。</p>
+<p><strong>2 路归并</strong>：将序列两两归并，重复直到整个序列有序。</p>
+<pre tabindex="0"><code>初始:   49  38  65  97  76  13  27  49
+
+第1趟： [38 49] [65 97] [13 76] [27 49]       → 每2个归并
+第2趟： [38 49 65 97] [13 27 49 76]            → 每4个归并
+第3趟： [13 27 38 49 49 65 76 97]              → 全部归并
+</code></pre><h3 id="82-合并两个有序子表">8.2 合并两个有序子表</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#75715e">// 合并 a[low..mid] 和 a[mid+1..high]
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">Merge</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> low, <span style="color:#66d9ef">int</span> mid, <span style="color:#66d9ef">int</span> high) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> <span style="color:#f92672">*</span>temp <span style="color:#f92672">=</span> (<span style="color:#66d9ef">int</span> <span style="color:#f92672">*</span>)<span style="color:#a6e22e">malloc</span>((high <span style="color:#f92672">-</span> low <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>) <span style="color:#f92672">*</span> <span style="color:#66d9ef">sizeof</span>(<span style="color:#66d9ef">int</span>));
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> low, j <span style="color:#f92672">=</span> mid <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>, k <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> (i <span style="color:#f92672">&lt;=</span> mid <span style="color:#f92672">&amp;&amp;</span> j <span style="color:#f92672">&lt;=</span> high) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (a[i] <span style="color:#f92672">&lt;=</span> a[j])
+</span></span><span style="display:flex;"><span>            temp[k<span style="color:#f92672">++</span>] <span style="color:#f92672">=</span> a[i<span style="color:#f92672">++</span>];
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>            temp[k<span style="color:#f92672">++</span>] <span style="color:#f92672">=</span> a[j<span style="color:#f92672">++</span>];
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> (i <span style="color:#f92672">&lt;=</span> mid)  temp[k<span style="color:#f92672">++</span>] <span style="color:#f92672">=</span> a[i<span style="color:#f92672">++</span>];  <span style="color:#75715e">// 左边剩余
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> (j <span style="color:#f92672">&lt;=</span> high) temp[k<span style="color:#f92672">++</span>] <span style="color:#f92672">=</span> a[j<span style="color:#f92672">++</span>];  <span style="color:#75715e">// 右边剩余
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (i <span style="color:#f92672">=</span> low, k <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>; i <span style="color:#f92672">&lt;=</span> high; i<span style="color:#f92672">++</span>, k<span style="color:#f92672">++</span>)
+</span></span><span style="display:flex;"><span>        a[i] <span style="color:#f92672">=</span> temp[k];
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">free</span>(temp);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="83-递归实现">8.3 递归实现</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">MergeSort</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> low, <span style="color:#66d9ef">int</span> high) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (low <span style="color:#f92672">&lt;</span> high) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">int</span> mid <span style="color:#f92672">=</span> (low <span style="color:#f92672">+</span> high) <span style="color:#f92672">/</span> <span style="color:#ae81ff">2</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">MergeSort</span>(a, low, mid);       <span style="color:#75715e">// 递归排序左半
+</span></span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">MergeSort</span>(a, mid <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>, high);  <span style="color:#75715e">// 递归排序右半
+</span></span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">Merge</span>(a, low, mid, high);     <span style="color:#75715e">// 合并两个有序子表
+</span></span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="84-性能分析">8.4 性能分析</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>时间复杂度</td>
+					<td>$O(n\log n)$（与初始序列无关）</td>
+			</tr>
+			<tr>
+					<td>归并趟数</td>
+					<td>$\lceil \log_2 n \rceil$</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(n)$（需要辅助数组）</td>
+			</tr>
+			<tr>
+					<td><strong>稳定性</strong></td>
+					<td><strong>稳定</strong> ✓</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="9-基数排序">9. 基数排序</h2>
+<h3 id="91-基本思想">9.1 基本思想</h3>
+<p>不基于比较，而是根据关键字各位的值进行<strong>分配和收集</strong>。</p>
+<h3 id="92-lsd最低位优先过程">9.2 LSD（最低位优先）过程</h3>
+<pre tabindex="0"><code>序列：278  109  063  930  589  184  505  269  008  083
+
+按个位分配：
+  桶0：930
+  桶3：063, 083
+  桶4：184
+  桶5：505
+  桶8：278, 008
+  桶9：109, 589, 269
+收集： 930  063  083  184  505  278  008  109  589  269
+
+按十位分配：
+  桶0：505, 008, 109
+  桶3：930
+  桶6：063, 269
+  桶7：278
+  桶8：083, 184, 589
+收集： 505  008  109  930  063  269  278  083  184  589
+
+按百位分配：
+  桶0：008, 063, 083
+  桶1：109, 184
+  桶2：269, 278
+  桶5：505, 589
+  桶9：930
+收集： 008  063  083  109  184  269  278  505  589  930
+</code></pre><h3 id="92-性能分析">9.2 性能分析</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>时间复杂度</td>
+					<td>$O(d(n + r))$</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(r)$</td>
+			</tr>
+			<tr>
+					<td><strong>稳定性</strong></td>
+					<td><strong>稳定</strong> ✓</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>$d$：关键字位数</li>
+<li>$n$：元素个数</li>
+<li>$r$：基数（桶的数量）</li>
+</ul>
+<hr>
+<h2 id="10-各种排序对比总结-">10. 各种排序对比总结 ★★★</h2>
+<table>
+	<thead>
+			<tr>
+					<th>排序方法</th>
+					<th>平均时间</th>
+					<th>最好时间</th>
+					<th>最坏时间</th>
+					<th>空间</th>
+					<th>稳定性</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>直接插入</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n)$</td>
+					<td>$O(n^2)$</td>
+					<td>$O(1)$</td>
+					<td><strong>稳定</strong></td>
+			</tr>
+			<tr>
+					<td>希尔排序</td>
+					<td>$O(n^{1.3})$</td>
+					<td>—</td>
+					<td>$O(n^2)$</td>
+					<td>$O(1)$</td>
+					<td>不稳定</td>
+			</tr>
+			<tr>
+					<td>冒泡排序</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n)$</td>
+					<td>$O(n^2)$</td>
+					<td>$O(1)$</td>
+					<td><strong>稳定</strong></td>
+			</tr>
+			<tr>
+					<td>快速排序</td>
+					<td>$O(n\log n)$</td>
+					<td>$O(n\log n)$</td>
+					<td>$O(n^2)$</td>
+					<td>$O(\log n)$</td>
+					<td>不稳定</td>
+			</tr>
+			<tr>
+					<td>简单选择</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n^2)$</td>
+					<td>$O(n^2)$</td>
+					<td>$O(1)$</td>
+					<td>不稳定</td>
+			</tr>
+			<tr>
+					<td>堆排序</td>
+					<td>$O(n\log n)$</td>
+					<td>$O(n\log n)$</td>
+					<td>$O(n\log n)$</td>
+					<td>$O(1)$</td>
+					<td>不稳定</td>
+			</tr>
+			<tr>
+					<td>归并排序</td>
+					<td>$O(n\log n)$</td>
+					<td>$O(n\log n)$</td>
+					<td>$O(n\log n)$</td>
+					<td>$O(n)$</td>
+					<td><strong>稳定</strong></td>
+			</tr>
+			<tr>
+					<td>基数排序</td>
+					<td>$O(d(n+r))$</td>
+					<td>$O(d(n+r))$</td>
+					<td>$O(d(n+r))$</td>
+					<td>$O(r)$</td>
+					<td><strong>稳定</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="101-选排序方法的依据-">10.1 选排序方法的依据 ★</h3>
+<table>
+	<thead>
+			<tr>
+					<th>场景</th>
+					<th>推荐排序</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>$n$ 较小（≤ 50）</td>
+					<td>直接插入、简单选择</td>
+			</tr>
+			<tr>
+					<td>$n$ 很大</td>
+					<td>$O(n\log n)$ 算法</td>
+			</tr>
+			<tr>
+					<td>基本有序</td>
+					<td>直接插入、冒泡</td>
+			</tr>
+			<tr>
+					<td>要求稳定</td>
+					<td>归并、插入、冒泡、基数</td>
+			</tr>
+			<tr>
+					<td>要求空间少</td>
+					<td>堆排序</td>
+			</tr>
+			<tr>
+					<td>关键字结构复杂</td>
+					<td>简单选择（比较次数最少）</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="102-记忆技巧">10.2 记忆技巧</h3>
+<pre tabindex="0"><code>插入冒泡归并基 —— 稳定
+希尔快选堆     —— 不稳定
+
+n² 三兄弟：插入、冒泡、选择
+nlogn 三兄弟：快速、堆、归并
+
+&#34;快选堆&#34; = 不稳定 = 内部排序中效率最高的三个
+</code></pre><hr>
+<h2 id="11-考试重点题型">11. 考试重点题型</h2>
+<h3 id="题型一手工模拟排序过程-">题型一：手工模拟排序过程 ★★★</h3>
+<blockquote>
+<p>给定序列 <code>{49, 38, 65, 97, 76, 13, 27, 49}</code>，写出：</p>
+<ul>
+<li>快速排序各趟结果</li>
+<li>堆排序（建堆 + 每趟结果）</li>
+<li>希尔排序各趟结果</li>
+<li>归并排序各趟结果</li>
+</ul>
+</blockquote>
+<h3 id="题型二判断排序稳定性">题型二：判断排序稳定性</h3>
+<blockquote>
+<p>判断序列中有相同关键字时，某排序算法是否改变其相对位置。</p>
+</blockquote>
+<h3 id="题型三时间复杂度分析">题型三：时间复杂度分析</h3>
+<blockquote>
+<p>给定初始序列状态（正序/逆序/随机），分析各排序算法的比较和移动次数。</p>
+</blockquote>
+<h3 id="题型四堆的调整">题型四：堆的调整</h3>
+<blockquote>
+<p>给定一个完全二叉树序列，从最后一个非叶结点开始建堆，写出每一步。</p>
+</blockquote>
+<h3 id="题型五基数和归并的特殊问题">题型五：基数和归并的特殊问题</h3>
+<blockquote>
+<ul>
+<li>基数排序为什么不需要比较？</li>
+<li>归并排序需要用多大的辅助空间？</li>
+</ul>
+</blockquote>
+<hr>
+<blockquote>
+<p>💡 <strong>希尔排序的最终定论</strong>：它是<strong>插入排序的改进</strong>，通过增量分组让数据逐步有序，从而发挥插入排序&quot;基本有序时效率高&quot;的优势。不是选择排序的优化！</p>
+</blockquote>
+
+  </div>
+</article>
+<div class="text-center mt-8">
+  <a href="/" class="text-white/40 hover:text-white/70 transition-colors text-sm">&larr; Back to Home</a>
+</div>
+
+
+<div class="glass-card !p-6 mt-8">
+  <script src="https://giscus.app/client.js"
+    data-repo="yahoofunny/blog"
+    data-repo-id="R_kgDOS56yEA"
+    data-category="General"
+    data-category-id="DIC_kwDOS56yEM4DABSb"
+    data-mapping="pathname"
+    data-theme="dark_dimmed"
+    data-lang="zh-CN"
+    crossorigin="anonymous" async>
+  </script>
+</div>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="relative z-10 flex justify-center items-center gap-3 text-white/40 text-xs py-8">
+    <a href="mailto:bingtao2077@gmail.com" class="hover:text-white/60 transition-colors" title="Email">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 4-10 8L2 4"/></svg>
+    </a>
+    <span>|</span>
+    <a href="https://www.zhihu.com/people/liu-run-run-28" target="_blank" class="hover:text-white/60 transition-colors">知乎</a>
+    <span>— bt&#39;s Blog &copy; 2026</span>
+  </footer>
+
+  <script>
+    window._toggleSidebar=function(){
+      var s=document.getElementById('sidebar-mobile');
+      var o=document.getElementById('sidebar-overlay');
+      var i=document.getElementById('sb-icon');
+      var open=s&&s.style.transform==='translateX(0px)';
+      if(open){if(s)s.style.transform='translateX(-100%)';if(o)o.classList.add('hidden');if(i)i.innerHTML='<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'}
+      else{if(s)s.style.transform='translateX(0)';if(o)o.classList.remove('hidden');if(i)i.innerHTML='<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'}
+    };
+    document.addEventListener('DOMContentLoaded',function(){
+      var s=document.getElementById('sidebar');
+      var mc=document.getElementById('sidebar-content');
+      if(s&&mc)mc.innerHTML=s.innerHTML;
+      var o=document.getElementById('sidebar-overlay');
+      if(o)o.addEventListener('click',window._toggleSidebar);
+    });
+  </script>
+</body>
+</html>

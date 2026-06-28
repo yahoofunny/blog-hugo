@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=4323&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>数据结构 —— 查找（Search）完整教程 • bt&#39;s Blog</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <script src="/clawd-pet.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body class="spacex-body min-h-screen text-white">
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="/spacex.mp4" type="video/mp4"/>
+    </video>
+  </div>
+  <div class="video-overlay"></div>
+
+  <header class="glass-header">
+    <div class="max-w-7xl mx-auto px-6 flex items-center h-16">
+      <button id="sidebar-btn" class="text-white/70 hover:text-white mr-4" aria-label="Toggle sidebar" onclick="window._toggleSidebar()">
+        <svg id="sb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="/" class="text-lg font-bold tracking-wider uppercase">bt&#39;s Blog</a>
+      <nav class="flex gap-4 text-sm ml-auto items-center">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/radio/" class="nav-link">Gadgets</a>
+        <a href="https://github.com/yahoofunny/liquid-glasses-template-for-blog" target="_blank" class="nav-link opacity-70 hover:opacity-100" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16">
+    <div class="flex gap-8">
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
+      <aside id="sidebar-mobile" class="fixed top-0 left-0 h-full w-72 z-50 -translate-x-full transition-transform duration-300 bg-black/90 backdrop-blur-xl border-r border-white/10 p-6 pt-20 overflow-y-auto lg:hidden">
+        <div id="sidebar-content"></div>
+      </aside>
+
+      <aside id="sidebar" class="w-64 shrink-0 hidden md:block">
+        <div class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto space-y-6">
+          
+          <div class="glass-card !p-4">
+            <h3 class="text-xs font-semibold text-white/50 uppercase tracking-widest mb-3">On This Page</h3>
+            <nav class="text-xs space-y-1">
+              <nav id="TableOfContents">
+  <ul>
+    <li><a href="#目录">目录</a></li>
+    <li><a href="#1-基本概念">1. 基本概念</a>
+      <ul>
+        <li><a href="#11-查找的定义">1.1 查找的定义</a></li>
+        <li><a href="#12-基本术语">1.2 基本术语</a></li>
+        <li><a href="#13-平均查找长度-asl-">1.3 平均查找长度 ASL ★</a></li>
+        <li><a href="#14-查找表的分类">1.4 查找表的分类</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-顺序查找">2. 顺序查找</a>
+      <ul>
+        <li><a href="#21-基本思想">2.1 基本思想</a></li>
+        <li><a href="#22-算法实现">2.2 算法实现</a></li>
+        <li><a href="#23-性能分析">2.3 性能分析</a></li>
+        <li><a href="#24-适用场景">2.4 适用场景</a></li>
+        <li><a href="#25-有序顺序表的顺序查找">2.5 有序顺序表的顺序查找</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-二分查找">3. 二分查找</a>
+      <ul>
+        <li><a href="#31-前提条件-">3.1 前提条件 ★</a></li>
+        <li><a href="#32-基本思想">3.2 基本思想</a></li>
+        <li><a href="#33-算法实现">3.3 算法实现</a></li>
+        <li><a href="#34-判定树-">3.4 判定树 ★★</a></li>
+        <li><a href="#35-性能分析">3.5 性能分析</a></li>
+        <li><a href="#36-asl-计算示例">3.6 ASL 计算示例</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-分块查找">4. 分块查找</a>
+      <ul>
+        <li><a href="#41-基本思想">4.1 基本思想</a></li>
+        <li><a href="#42-性能分析">4.2 性能分析</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-二叉排序树-bst">5. 二叉排序树 BST</a>
+      <ul>
+        <li><a href="#51-定义-">5.1 定义 ★</a></li>
+        <li><a href="#52-查找操作">5.2 查找操作</a></li>
+        <li><a href="#53-插入操作">5.3 插入操作</a></li>
+        <li><a href="#54-删除操作">5.4 删除操作</a></li>
+        <li><a href="#55-asl-分析">5.5 ASL 分析</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-平衡二叉树-avl">6. 平衡二叉树 AVL</a>
+      <ul>
+        <li><a href="#61-定义-">6.1 定义 ★</a></li>
+        <li><a href="#62-最小不平衡子树">6.2 最小不平衡子树</a></li>
+        <li><a href="#63-四种调整类型-">6.3 四种调整类型 ★★★</a></li>
+        <li><a href="#64-旋转示意图">6.4 旋转示意图</a></li>
+        <li><a href="#65-avl-性能">6.5 AVL 性能</a></li>
+      </ul>
+    </li>
+    <li><a href="#7-红黑树">7. 红黑树</a>
+      <ul>
+        <li><a href="#71-定义-">7.1 定义 ★</a></li>
+        <li><a href="#72-红黑树-vs-avl-树">7.2 红黑树 vs AVL 树</a></li>
+        <li><a href="#73-性质推导-">7.3 性质推导 ★</a></li>
+      </ul>
+    </li>
+    <li><a href="#8-b-树--b-树">8. B 树 / B+ 树</a>
+      <ul>
+        <li><a href="#81-b-树的定义m-阶">8.1 B 树的定义（$m$ 阶）★</a></li>
+        <li><a href="#82-5-阶-b-树示例">8.2 5 阶 B 树示例</a></li>
+        <li><a href="#83-b-树的高度">8.3 B 树的高度</a></li>
+        <li><a href="#84-b-树的特点-">8.4 B+ 树的特点 ★★</a></li>
+        <li><a href="#85-b-树结构图">8.5 B+ 树结构图</a></li>
+      </ul>
+    </li>
+    <li><a href="#9-哈希查找">9. 哈希查找</a>
+      <ul>
+        <li><a href="#91-基本概念">9.1 基本概念</a></li>
+        <li><a href="#92-哈希函数的构造方法">9.2 哈希函数的构造方法</a></li>
+        <li><a href="#93-冲突处理方法-">9.3 冲突处理方法 ★★★</a></li>
+        <li><a href="#94-散列表查找-asl">9.4 散列表查找 ASL</a></li>
+        <li><a href="#95-哈希查找-asl-计算示例-">9.5 哈希查找 ASL 计算示例 ★</a></li>
+      </ul>
+    </li>
+    <li><a href="#10-查找算法对比总结">10. 查找算法对比总结</a></li>
+    <li><a href="#11-常见考题类型">11. 常见考题类型</a>
+      <ul>
+        <li><a href="#题型一构造判定树计算-asl">题型一：构造判定树，计算 ASL</a></li>
+        <li><a href="#题型二bst-的插入与删除">题型二：BST 的插入与删除</a></li>
+        <li><a href="#题型三avl-平衡调整">题型三：AVL 平衡调整</a></li>
+        <li><a href="#题型四b-树的插入与删除">题型四：B 树的插入与删除</a></li>
+        <li><a href="#题型五哈希表构造--asl-计算">题型五：哈希表构造 + ASL 计算</a></li>
+        <li><a href="#题型六哈希函数设计--asl-计算">题型六：哈希函数设计 + ASL 计算</a></li>
+      </ul>
+    </li>
+    <li><a href="#附录核心公式速记">附录：核心公式速记</a></li>
+  </ul>
+</nav>
+            </nav>
+          </div>
+          
+          <div class="glass-card !p-4">
+            <h3 class="text-xs font-semibold text-white/50 uppercase tracking-widest mb-3">All Posts</h3>
+            <ul class="space-y-0.5">
+              
+              <li><a href="/posts/%E7%94%B5%E8%B7%AF%E6%A8%A1%E7%94%B5-%E5%AE%8C%E6%95%B4%E5%A4%8D%E4%B9%A0/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">电路与模拟电子技术 — 完整复习笔记</a></li>
+              
+              <li><a href="/posts/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E6%8E%92%E5%BA%8F-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">数据结构 —— 排序（Sort）完整教程</a></li>
+              
+              <li><a href="/posts/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E6%9F%A5%E6%89%BE-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B/" class="block text-xs py-1 transition-colors truncate text-white font-semibold">数据结构 —— 查找（Search）完整教程</a></li>
+              
+              <li><a href="/posts/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95%E6%95%99%E7%A8%8B/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">数据结构与算法完整教程</a></li>
+              
+              <li><a href="/posts/%E9%9A%8F%E7%AC%94/" class="block text-xs py-1 transition-colors truncate text-white/60 hover:text-white">随笔</a></li>
+              
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main" class="flex-1 min-w-0 pb-16">
+        
+<article class="glass-card !p-8 md:!p-12">
+  <header class="mb-10">
+    <h1 class="text-3xl md:text-4xl font-bold mb-3">数据结构 —— 查找（Search）完整教程</h1>
+    <p class="text-white/40 text-sm uppercase tracking-wider">2026-06-24</p>
+  </header>
+  <div class="prose max-w-none">
+    <blockquote>
+<p>面向考试 / 期末考试，涵盖数据结构查找章节全部核心知识点</p>
+</blockquote>
+<hr>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#1-%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5">基本概念</a></li>
+<li><a href="#2-%E9%A1%BA%E5%BA%8F%E6%9F%A5%E6%89%BE">顺序查找</a></li>
+<li><a href="#3-%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE">二分查找</a></li>
+<li><a href="#4-%E5%88%86%E5%9D%97%E6%9F%A5%E6%89%BE">分块查找</a></li>
+<li><a href="#5-%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91-bst">二叉排序树 BST</a></li>
+<li><a href="#6-%E5%B9%B3%E8%A1%A1%E4%BA%8C%E5%8F%89%E6%A0%91-avl">平衡二叉树 AVL</a></li>
+<li><a href="#7-%E7%BA%A2%E9%BB%91%E6%A0%91">红黑树</a></li>
+<li><a href="#8-b-%E6%A0%91--b-%E6%A0%91">B 树 / B+ 树</a></li>
+<li><a href="#9-%E5%93%88%E5%B8%8C%E6%9F%A5%E6%89%BE">哈希查找</a></li>
+<li><a href="#10-%E6%9F%A5%E6%89%BE%E7%AE%97%E6%B3%95%E5%AF%B9%E6%AF%94%E6%80%BB%E7%BB%93">查找算法对比总结</a></li>
+<li><a href="#11-%E5%B8%B8%E8%A7%81%E8%80%83%E9%A2%98%E7%B1%BB%E5%9E%8B">常见考题类型</a></li>
+</ol>
+<hr>
+<h2 id="1-基本概念">1. 基本概念</h2>
+<h3 id="11-查找的定义">1.1 查找的定义</h3>
+<p><strong>查找（Search）</strong>：在数据集合中寻找满足某种条件的数据元素的过程。</p>
+<h3 id="12-基本术语">1.2 基本术语</h3>
+<table>
+	<thead>
+			<tr>
+					<th>术语</th>
+					<th>含义</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>查找表</strong></td>
+					<td>由同一类型数据元素构成的集合</td>
+			</tr>
+			<tr>
+					<td><strong>关键字（Key）</strong></td>
+					<td>数据元素中唯一标识该元素的某个数据项</td>
+			</tr>
+			<tr>
+					<td><strong>查找成功</strong></td>
+					<td>在查找表中找到了满足条件的数据元素</td>
+			</tr>
+			<tr>
+					<td><strong>查找失败</strong></td>
+					<td>查找表中不存在满足条件的数据元素</td>
+			</tr>
+			<tr>
+					<td><strong>平均查找长度（ASL）</strong></td>
+					<td>衡量查找算法效率的核心指标</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="13-平均查找长度-asl-">1.3 平均查找长度 ASL ★</h3>
+<p><strong>ASL（Average Search Length）</strong>：在查找过程中，关键字比较次数的平均值。</p>
+<p><strong>ASL 成功</strong>：
+$$ASL_{成功} = \sum_{i=1}^{n} P_i \cdot C_i$$</p>
+<ul>
+<li>$P_i$：查找第 $i$ 个元素的概率</li>
+<li>$C_i$：找到第 $i$ 个元素需要的比较次数</li>
+</ul>
+<p><strong>ASL 失败</strong>：
+$$ASL_{失败} = \sum_{j=1}^{m} P_j \cdot C_j$$</p>
+<ul>
+<li>$P_j$：查找失败落在第 $j$ 个区间的概率</li>
+<li>$C_j$：在该区间判定失败需要的比较次数</li>
+</ul>
+<h3 id="14-查找表的分类">1.4 查找表的分类</h3>
+<ul>
+<li><strong>静态查找表</strong>：只做查询和检索（顺序查找、二分查找）</li>
+<li><strong>动态查找表</strong>：查询 + 插入 + 删除（二叉排序树、哈希表）</li>
+</ul>
+<hr>
+<h2 id="2-顺序查找">2. 顺序查找</h2>
+<h3 id="21-基本思想">2.1 基本思想</h3>
+<p>从表的一端开始，逐个比较关键字，直到找到目标或遍历完整个表。</p>
+<h3 id="22-算法实现">2.2 算法实现</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#75715e">// 带哨兵的顺序查找
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">SeqSearch</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> n, <span style="color:#66d9ef">int</span> key) {
+</span></span><span style="display:flex;"><span>    a[<span style="color:#ae81ff">0</span>] <span style="color:#f92672">=</span> key;           <span style="color:#75715e">// 设置哨兵
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> n;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> (a[i] <span style="color:#f92672">!=</span> key)   <span style="color:#75715e">// 从后往前找
+</span></span></span><span style="display:flex;"><span>        i<span style="color:#f92672">--</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> i;             <span style="color:#75715e">// i=0 表示查找失败
+</span></span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><strong>哨兵的作用</strong>：省略了每次循环判断 <code>i &gt;= 1</code> 的边界条件，提高效率。</p>
+<h3 id="23-性能分析">2.3 性能分析</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ASL 成功（等概率）</td>
+					<td>$\frac{n+1}{2}$</td>
+			</tr>
+			<tr>
+					<td>ASL 失败</td>
+					<td>$n+1$（无哨兵）/ $n$（有哨兵）</td>
+			</tr>
+			<tr>
+					<td>时间复杂度</td>
+					<td>$O(n)$</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(1)$</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="24-适用场景">2.4 适用场景</h3>
+<ul>
+<li>线性表（顺序存储或链式存储均可）</li>
+<li>表元素无序</li>
+<li>数据量较小</li>
+</ul>
+<h3 id="25-有序顺序表的顺序查找">2.5 有序顺序表的顺序查找</h3>
+<p>如果顺序表有序，查找失败时不需要遍历到表尾：</p>
+<ul>
+<li><strong>ASL 失败</strong> = $\frac{n}{2} + \frac{n}{n+1}$ ≈ $\frac{n}{2}$</li>
+</ul>
+<hr>
+<h2 id="3-二分查找">3. 二分查找</h2>
+<blockquote>
+<p><strong>也称为</strong>：折半查找</p>
+</blockquote>
+<h3 id="31-前提条件-">3.1 前提条件 ★</h3>
+<ul>
+<li><strong>仅适用于有序的顺序表</strong></li>
+<li><strong>不适用于链表</strong>（链表无法随机访问中间元素）</li>
+</ul>
+<h3 id="32-基本思想">3.2 基本思想</h3>
+<p>每次将查找区间折半，将目标值与中间元素比较：</p>
+<ul>
+<li>相等 → 查找成功</li>
+<li>目标 &lt; 中间值 → 在左半区继续查找</li>
+<li>目标 &gt; 中间值 → 在右半区继续查找</li>
+</ul>
+<h3 id="33-算法实现">3.3 算法实现</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">BinarySearch</span>(<span style="color:#66d9ef">int</span> a[], <span style="color:#66d9ef">int</span> n, <span style="color:#66d9ef">int</span> key) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> low <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>, high <span style="color:#f92672">=</span> n <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>, mid;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> (low <span style="color:#f92672">&lt;=</span> high) {
+</span></span><span style="display:flex;"><span>        mid <span style="color:#f92672">=</span> low <span style="color:#f92672">+</span> (high <span style="color:#f92672">-</span> low) <span style="color:#f92672">/</span> <span style="color:#ae81ff">2</span>;  <span style="color:#75715e">// 防止溢出
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (a[mid] <span style="color:#f92672">==</span> key)
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> mid;                 <span style="color:#75715e">// 查找成功
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (a[mid] <span style="color:#f92672">&gt;</span> key)
+</span></span><span style="display:flex;"><span>            high <span style="color:#f92672">=</span> mid <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>;             <span style="color:#75715e">// 左半区
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>            low <span style="color:#f92672">=</span> mid <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>;              <span style="color:#75715e">// 右半区
+</span></span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>;                          <span style="color:#75715e">// 查找失败
+</span></span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="34-判定树-">3.4 判定树 ★★</h3>
+<p>二分查找的过程可以表示为一棵<strong>平衡二叉树</strong>，称为<strong>判定树</strong>。</p>
+<p><strong>判定树的性质</strong>：</p>
+<ul>
+<li>是一棵平衡二叉树</li>
+<li>有 $n$ 个结点的判定树高度为 $\lceil \log_2(n+1) \rceil$</li>
+<li>查找成功时的比较次数 = 对应结点在判定树中的深度</li>
+<li>查找失败时的比较次数 = 对应空指针的父结点深度</li>
+</ul>
+<h3 id="35-性能分析">3.5 性能分析</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ASL 成功</td>
+					<td>$\frac{n+1}{n}\log_2(n+1) - 1 \approx \log_2(n+1) - 1$</td>
+			</tr>
+			<tr>
+					<td>时间复杂度</td>
+					<td>$O(\log n)$</td>
+			</tr>
+			<tr>
+					<td>空间复杂度</td>
+					<td>$O(1)$</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="36-asl-计算示例">3.6 ASL 计算示例</h3>
+<p><strong>例</strong>：有序表为 <code>[7, 14, 18, 21, 23, 29, 31, 35, 38]</code>，求二分查找成功的 ASL。</p>
+<p>构造判定树（结点中的数字为下标，不是值）：</p>
+<pre tabindex="0"><code>              4(23)
+           /       \
+        1(14)      6(31)
+       /    \      /    \
+     0(7)  2(18) 5(29) 7(35)
+       \     \           \
+       1*    2*          8(38)
+                          \
+                          8*
+</code></pre><ul>
+<li>查找 1 次成功：1 个结点 → $1 \times 1 = 1$</li>
+<li>查找 2 次成功：2 个结点 → $2 \times 2 = 4$</li>
+<li>查找 3 次成功：4 个结点 → $3 \times 4 = 12$</li>
+<li>查找 4 次成功：2 个结点 → $4 \times 2 = 8$</li>
+</ul>
+<p>$$ASL_{成功} = \frac{1+4+12+8}{9} = \frac{25}{9} \approx 2.78$$</p>
+<hr>
+<h2 id="4-分块查找">4. 分块查找</h2>
+<blockquote>
+<p><strong>也称为</strong>：索引顺序查找</p>
+</blockquote>
+<h3 id="41-基本思想">4.1 基本思想</h3>
+<ol>
+<li>将数据分成若干<strong>块</strong>，块内无序、块间有序</li>
+<li>建立<strong>索引表</strong>，索引表中记录每块的最大关键字和起始地址</li>
+<li>先查索引表确定块，再在块内顺序查找</li>
+</ol>
+<h3 id="42-性能分析">4.2 性能分析</h3>
+<p>设有 $n$ 个记录，分为 $b$ 块，每块 $s$ 个记录（$n = b \times s$）：</p>
+<p>$$ASL = L_{索引} + L_{块内}$$</p>
+<ul>
+<li>索引顺序查找：$ASL = \frac{b+1}{2} + \frac{s+1}{2}$</li>
+<li>索引二分查找：$ASL = \log_2(b+1) - 1 + \frac{s+1}{2}$</li>
+</ul>
+<p><strong>最佳分块</strong>：$s = \sqrt{n}$ 时，$ASL_{min} = \sqrt{n} + 1$</p>
+<hr>
+<h2 id="5-二叉排序树-bst">5. 二叉排序树 BST</h2>
+<blockquote>
+<p><strong>也称为</strong>：二叉查找树、二叉搜索树</p>
+</blockquote>
+<h3 id="51-定义-">5.1 定义 ★</h3>
+<p><strong>二叉排序树</strong>是空树或满足以下性质的二叉树：</p>
+<ol>
+<li>若左子树非空，则左子树上所有结点的值<strong>均小于</strong>根结点的值</li>
+<li>若右子树非空，则右子树上所有结点的值<strong>均大于</strong>根结点的值</li>
+<li>左、右子树也各是一棵二叉排序树</li>
+</ol>
+<blockquote>
+<p><strong>考试重点</strong>：中序遍历 BST 得到递增有序序列</p>
+</blockquote>
+<h3 id="52-查找操作">5.2 查找操作</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>BSTNode<span style="color:#f92672">*</span> <span style="color:#a6e22e">BSTSearch</span>(BSTNode<span style="color:#f92672">*</span> root, <span style="color:#66d9ef">int</span> key) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (root <span style="color:#f92672">==</span> NULL <span style="color:#f92672">||</span> root<span style="color:#f92672">-&gt;</span>key <span style="color:#f92672">==</span> key)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> root;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (key <span style="color:#f92672">&lt;</span> root<span style="color:#f92672">-&gt;</span>key)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">BSTSearch</span>(root<span style="color:#f92672">-&gt;</span>left, key);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">BSTSearch</span>(root<span style="color:#f92672">-&gt;</span>right, key);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><strong>查找过程</strong>：从根开始，若等于根则成功；小于根则走左子；大于根则走右子。</p>
+<h3 id="53-插入操作">5.3 插入操作</h3>
+<p>插入的新结点<strong>一定是叶子结点</strong>。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>BSTNode<span style="color:#f92672">*</span> <span style="color:#a6e22e">BSTInsert</span>(BSTNode<span style="color:#f92672">*</span> root, <span style="color:#66d9ef">int</span> key) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (root <span style="color:#f92672">==</span> NULL) {
+</span></span><span style="display:flex;"><span>        BSTNode<span style="color:#f92672">*</span> node <span style="color:#f92672">=</span> (BSTNode<span style="color:#f92672">*</span>)<span style="color:#a6e22e">malloc</span>(<span style="color:#66d9ef">sizeof</span>(BSTNode));
+</span></span><span style="display:flex;"><span>        node<span style="color:#f92672">-&gt;</span>key <span style="color:#f92672">=</span> key;
+</span></span><span style="display:flex;"><span>        node<span style="color:#f92672">-&gt;</span>left <span style="color:#f92672">=</span> node<span style="color:#f92672">-&gt;</span>right <span style="color:#f92672">=</span> NULL;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> node;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (key <span style="color:#f92672">&lt;</span> root<span style="color:#f92672">-&gt;</span>key)
+</span></span><span style="display:flex;"><span>        root<span style="color:#f92672">-&gt;</span>left <span style="color:#f92672">=</span> <span style="color:#a6e22e">BSTInsert</span>(root<span style="color:#f92672">-&gt;</span>left, key);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (key <span style="color:#f92672">&gt;</span> root<span style="color:#f92672">-&gt;</span>key)
+</span></span><span style="display:flex;"><span>        root<span style="color:#f92672">-&gt;</span>right <span style="color:#f92672">=</span> <span style="color:#a6e22e">BSTInsert</span>(root<span style="color:#f92672">-&gt;</span>right, key);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> root;  <span style="color:#75715e">// key 已存在则不插入
+</span></span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="54-删除操作">5.4 删除操作</h3>
+<p>情况分析（设要删除结点为 <code>p</code>）：</p>
+<table>
+	<thead>
+			<tr>
+					<th>情况</th>
+					<th>操作</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>p</code> 是叶子结点</td>
+					<td>直接删除</td>
+			</tr>
+			<tr>
+					<td><code>p</code> 只有左子树 / 只有右子树</td>
+					<td>用子结点替代</td>
+			</tr>
+			<tr>
+					<td><code>p</code> 有左右子树</td>
+					<td>用<strong>中序前驱</strong>或<strong>中序后继</strong>替代，转化为删除前驱/后继</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>中序前驱</strong>：左子树中最右下的结点<br>
+<strong>中序后继</strong>：右子树中最左下的结点</p>
+</blockquote>
+<h3 id="55-asl-分析">5.5 ASL 分析</h3>
+<ul>
+<li><strong>最好情况</strong>（平衡）：$ASL = O(\log n)$</li>
+<li><strong>最坏情况</strong>（单边斜树）：$ASL = O(n)$</li>
+</ul>
+<p>插入次序影响 BST 的形状 → 由此引出平衡二叉树的需求。</p>
+<hr>
+<h2 id="6-平衡二叉树-avl">6. 平衡二叉树 AVL</h2>
+<h3 id="61-定义-">6.1 定义 ★</h3>
+<p><strong>平衡二叉树</strong>：任意结点的<strong>左子树与右子树高度差的绝对值不超过 1</strong>。</p>
+<p><strong>平衡因子</strong> = 左子树高度 - 右子树高度，取值：-1、0、1</p>
+<h3 id="62-最小不平衡子树">6.2 最小不平衡子树</h3>
+<p>在插入过程中，以<strong>离插入结点最近</strong>的平衡因子绝对值 &gt; 1 的结点为根的子树。</p>
+<h3 id="63-四种调整类型-">6.3 四种调整类型 ★★★</h3>
+<table>
+	<thead>
+			<tr>
+					<th>类型</th>
+					<th>情况</th>
+					<th>调整方法</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>LL</strong></td>
+					<td>左子树的左子树上插入</td>
+					<td><strong>右单旋</strong></td>
+			</tr>
+			<tr>
+					<td><strong>RR</strong></td>
+					<td>右子树的右子树上插入</td>
+					<td><strong>左单旋</strong></td>
+			</tr>
+			<tr>
+					<td><strong>LR</strong></td>
+					<td>左子树的右子树上插入</td>
+					<td>先左旋后右旋</td>
+			</tr>
+			<tr>
+					<td><strong>RL</strong></td>
+					<td>右子树的左子树上插入</td>
+					<td>先右旋后左旋</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="64-旋转示意图">6.4 旋转示意图</h3>
+<p><strong>LL 型（右单旋）</strong>：</p>
+<pre tabindex="0"><code>      A               B
+     / \             / \
+    B   Ar   =&gt;    C     A
+   / \            / \   / \
+  C   Br        Cl  Cr Br  Ar
+ / \
+Cl  Cr
+</code></pre><p><strong>RR 型（左单旋）</strong>：</p>
+<pre tabindex="0"><code>    A                 B
+   / \               / \
+  Al  B     =&gt;      A   C
+     / \           / \  / \
+    Bl  C        Al Bl Cl Cr
+       / \
+      Cl  Cr
+</code></pre><p><strong>LR 型（先左后右）</strong>：</p>
+<pre tabindex="0"><code>      A                 A               C
+     / \               / \             / \
+    B   Ar   左旋B    C   Ar  右旋A   B     A
+   / \        =&gt;    / \        =&gt;    / \   / \
+  Bl  C            B   Cr          Bl  Cl Cr  Ar
+     / \          / \
+    Cl  Cr       Bl  Cl
+</code></pre><p><strong>RL 型（先右后左）</strong>：与 LR 对称。</p>
+<h3 id="65-avl-性能">6.5 AVL 性能</h3>
+<table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>查找</td>
+					<td>$O(\log n)$</td>
+			</tr>
+			<tr>
+					<td>插入</td>
+					<td>$O(\log n)$</td>
+			</tr>
+			<tr>
+					<td>删除</td>
+					<td>$O(\log n)$</td>
+			</tr>
+			<tr>
+					<td>高度（$n$ 个结点）</td>
+					<td>$O(\log n)$</td>
+			</tr>
+	</tbody>
+</table>
+<p>AVL 查找效率最优，但插入/删除维护代价较高 → 引出红黑树（折中方案）。</p>
+<hr>
+<h2 id="7-红黑树">7. 红黑树</h2>
+<h3 id="71-定义-">7.1 定义 ★</h3>
+<p><strong>红黑树</strong>是一棵满足以下性质的二叉排序树：</p>
+<ol>
+<li>每个结点是<strong>红色</strong>或<strong>黑色</strong></li>
+<li><strong>根结点</strong>是黑色</li>
+<li>**叶子结点（NIL）**是黑色</li>
+<li><strong>不能有连续两个红色结点</strong>（红结点的父子和子结点必为黑）</li>
+<li>从任一结点到其每个叶子结点的路径上，<strong>黑色结点数相同</strong>（黑高相同）</li>
+</ol>
+<h3 id="72-红黑树-vs-avl-树">7.2 红黑树 vs AVL 树</h3>
+<table>
+	<thead>
+			<tr>
+					<th>对比维度</th>
+					<th>AVL 树</th>
+					<th>红黑树</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>平衡条件</td>
+					<td>严格（高度差 ≤1）</td>
+					<td>宽松（黑高相同）</td>
+			</tr>
+			<tr>
+					<td>查找效率</td>
+					<td>稍高</td>
+					<td>稍低</td>
+			</tr>
+			<tr>
+					<td>插入/删除</td>
+					<td>旋转次数多</td>
+					<td>旋转次数少</td>
+			</tr>
+			<tr>
+					<td>适用场景</td>
+					<td>查找密集型</td>
+					<td>插入/删除密集型</td>
+			</tr>
+			<tr>
+					<td>实际应用</td>
+					<td>理论场景多</td>
+					<td>STL map/set、Java TreeMap</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="73-性质推导-">7.3 性质推导 ★</h3>
+<ol>
+<li>从根到叶子的最长路径 ≤ 最短路径的 2 倍</li>
+<li>红黑树的高度 $h \leq 2\log_2(n+1)$</li>
+<li>查找时间复杂度为 $O(\log n)$</li>
+</ol>
+<hr>
+<h2 id="8-b-树--b-树">8. B 树 / B+ 树</h2>
+<blockquote>
+<p><strong>B 树</strong> = 多路平衡查找树，常用于文件系统和数据库索引</p>
+</blockquote>
+<h3 id="81-b-树的定义m-阶">8.1 B 树的定义（$m$ 阶）★</h3>
+<ol>
+<li>每个结点<strong>至多 $m$ 棵子树</strong></li>
+<li>根结点至少 2 棵子树（非叶子时）</li>
+<li>非根非叶结点<strong>至少 $\lceil m/2 \rceil$ 棵子树</strong></li>
+<li>所有叶子结点在同一层</li>
+<li>每个结点包含 <strong>$n$ 个关键字，$n+1$ 棵子树</strong>，关键字有序</li>
+<li>每个非根结点<strong>关键字数</strong>：$\lceil m/2 \rceil - 1 \le n \le m - 1$</li>
+</ol>
+<h3 id="82-5-阶-b-树示例">8.2 5 阶 B 树示例</h3>
+<pre tabindex="0"><code>              [20, 40]
+            /    |     \
+    [5,10,15]  [25,30,35]  [45,50,55,60]
+    / | |  \   / |  |  \   / |  |  |  \
+   ...叶子都在同一层...
+</code></pre><h3 id="83-b-树的高度">8.3 B 树的高度</h3>
+<p>设 $m$ 阶 B 树有 $n$ 个关键字：
+$$h \leq \log_{\lceil m/2 \rceil}\left(\frac{n+1}{2}\right) + 1$$</p>
+<h3 id="84-b-树的特点-">8.4 B+ 树的特点 ★★</h3>
+<p>B+ 树是 B 树的变体，主要区别：</p>
+<table>
+	<thead>
+			<tr>
+					<th>区别</th>
+					<th>B 树</th>
+					<th>B+ 树</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>关键字存储</td>
+					<td>每个结点都存关键字和记录</td>
+					<td><strong>非叶结点只存索引，叶结点存全部记录</strong></td>
+			</tr>
+			<tr>
+					<td>叶子结点关系</td>
+					<td>无链接</td>
+					<td><strong>叶子结点按关键字顺序链接</strong></td>
+			</tr>
+			<tr>
+					<td>查找路径</td>
+					<td>可在任意层找到</td>
+					<td>必须到叶子结点</td>
+			</tr>
+			<tr>
+					<td>范围查询</td>
+					<td>不方便</td>
+					<td><strong>支持高效范围查询</strong></td>
+			</tr>
+			<tr>
+					<td>应用</td>
+					<td>较少</td>
+					<td><strong>数据库索引（MySQL InnoDB）</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="85-b-树结构图">8.5 B+ 树结构图</h3>
+<pre tabindex="0"><code>            [20, 40]           ← 非叶（仅索引）
+           /    |    \
+    [5,10]  [25,30]  [45,60]   ← 非叶（仅索引）
+    /  |  \  /  |  \  /  |  \
+   ○ ↔ ○ ↔ ○ ↔ ○ ↔ ○ ↔ ○ ↔ ○   ← 叶子（全记录 + 链表）
+   ↓   ↓   ↓   ↓   ↓   ↓   ↓
+  记录 记录 记录 记录 记录 记录 记录
+</code></pre><hr>
+<h2 id="9-哈希查找">9. 哈希查找</h2>
+<blockquote>
+<p><strong>也称为</strong>：散列查找</p>
+</blockquote>
+<h3 id="91-基本概念">9.1 基本概念</h3>
+<table>
+	<thead>
+			<tr>
+					<th>术语</th>
+					<th>含义</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>哈希函数</strong> $H(key)$</td>
+					<td>将关键字映射到存储地址的函数</td>
+			</tr>
+			<tr>
+					<td><strong>哈希表</strong></td>
+					<td>通过哈希函数建立的存储结构</td>
+			</tr>
+			<tr>
+					<td><strong>同义词</strong></td>
+					<td>不同关键字通过同一哈希函数映射到同一地址</td>
+			</tr>
+			<tr>
+					<td><strong>冲突（碰撞）</strong></td>
+					<td>同义词引起的地址争用</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="92-哈希函数的构造方法">9.2 哈希函数的构造方法</h3>
+<table>
+	<thead>
+			<tr>
+					<th>方法</th>
+					<th>公式</th>
+					<th>特点</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>除留余数法</strong> ★</td>
+					<td>$H(key) = key \bmod p$</td>
+					<td>$p$ 取不大于表长的素数</td>
+			</tr>
+			<tr>
+					<td>直接定址法</td>
+					<td>$H(key) = a \cdot key + b$</td>
+					<td>无冲突，空间大</td>
+			</tr>
+			<tr>
+					<td>数字分析法</td>
+					<td>取分布均匀的若干位</td>
+					<td>适合已知关键字集合</td>
+			</tr>
+			<tr>
+					<td>平方取中法</td>
+					<td>key² 的中间几位</td>
+					<td>适合关键字位数不多</td>
+			</tr>
+			<tr>
+					<td>折叠法</td>
+					<td>分段叠加</td>
+					<td>适合较长关键字</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>重点</strong>：除留余数法中 <strong>$p$ 应取不大于表长的最大素数</strong>，可减少冲突。</p>
+</blockquote>
+<h3 id="93-冲突处理方法-">9.3 冲突处理方法 ★★★</h3>
+<h4 id="一开放定址法">一、开放定址法</h4>
+<p>当冲突发生时，探测下一个空闲地址。</p>
+<p><strong>数学公式</strong>：$H_i = (H(key) + d_i) \bmod m$</p>
+<h5 id="1-线性探测法d_i--0-1-2--m-1">(1) 线性探测法：$d_i = 0, 1, 2, &hellip;, m-1$</h5>
+<ul>
+<li><strong>优点</strong>：实现简单</li>
+<li><strong>缺点</strong>：<strong>聚集现象</strong>（同义词和非同义词争用同一地址）</li>
+</ul>
+<h5 id="2-平方探测法d_i--0-12--12-22--22-">(2) 平方探测法：$d_i = 0, 1^2, -1^2, 2^2, -2^2, &hellip;$</h5>
+<ul>
+<li>可避免聚集现象</li>
+<li>要求表长 $m$ 是形如 $4k+3$ 的素数</li>
+</ul>
+<h5 id="3-双散列法d_i--i-times-h_2key">(3) 双散列法：$d_i = i \times H_2(key)$</h5>
+<ul>
+<li>使用第二个哈希函数计算增量</li>
+</ul>
+<h5 id="4-伪随机序列法">(4) 伪随机序列法</h5>
+<h4 id="二链地址法拉链法">二、链地址法（拉链法）★</h4>
+<p>将所有同义词存储在同一链表中。</p>
+<pre tabindex="0"><code>哈希表：
+[0] → K0 → K10 → K20 → NULL
+[1] → K1 → NULL
+[2] → K2 → K12 → NULL
+[3] → NULL
+[4] → K4 → NULL
+...
+</code></pre><h3 id="94-散列表查找-asl">9.4 散列表查找 ASL</h3>
+<p>平均查找长度与<strong>装填因子</strong> $\alpha$ 直接相关：
+$$\alpha = \frac{\text{表中已有记录数}}{\text{表长度}}$$</p>
+<table>
+	<thead>
+			<tr>
+					<th>冲突处理方法</th>
+					<th>ASL 成功</th>
+					<th>ASL 失败</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>线性探测</td>
+					<td>$\frac{1}{2}\left(1 + \frac{1}{1-\alpha}\right)$</td>
+					<td>$\frac{1}{2}\left(1 + \frac{1}{(1-\alpha)^2}\right)$</td>
+			</tr>
+			<tr>
+					<td>链地址法</td>
+					<td>$1 + \frac{\alpha}{2}$</td>
+					<td>$\alpha + e^{-\alpha}$</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>$\alpha$ 越小，冲突越少，ASL 越小，但空间浪费越大。</p>
+</blockquote>
+<h3 id="95-哈希查找-asl-计算示例-">9.5 哈希查找 ASL 计算示例 ★</h3>
+<p><strong>例</strong>：关键字序列 <code>{19, 14, 23, 01, 68, 20, 84, 27, 55, 11, 10, 79}</code>，哈希函数 $H(key) = key \bmod 13$，表长 $m=13$。</p>
+<p><strong>用线性探测法处理冲突</strong>，构造哈希表并计算 ASL。</p>
+<table>
+	<thead>
+			<tr>
+					<th>key</th>
+					<th>H(key)</th>
+					<th>冲突?</th>
+					<th>实际地址</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>19</td>
+					<td>6</td>
+					<td>无</td>
+					<td>6</td>
+			</tr>
+			<tr>
+					<td>14</td>
+					<td>1</td>
+					<td>无</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>23</td>
+					<td>10</td>
+					<td>无</td>
+					<td>10</td>
+			</tr>
+			<tr>
+					<td>01</td>
+					<td>1</td>
+					<td>冲突</td>
+					<td>2</td>
+			</tr>
+			<tr>
+					<td>68</td>
+					<td>3</td>
+					<td>无</td>
+					<td>3</td>
+			</tr>
+			<tr>
+					<td>20</td>
+					<td>7</td>
+					<td>无</td>
+					<td>7</td>
+			</tr>
+			<tr>
+					<td>84</td>
+					<td>6</td>
+					<td>冲突</td>
+					<td>8</td>
+			</tr>
+			<tr>
+					<td>27</td>
+					<td>1</td>
+					<td>冲突</td>
+					<td>4</td>
+			</tr>
+			<tr>
+					<td>55</td>
+					<td>3</td>
+					<td>冲突</td>
+					<td>5</td>
+			</tr>
+			<tr>
+					<td>11</td>
+					<td>11</td>
+					<td>无</td>
+					<td>11</td>
+			</tr>
+			<tr>
+					<td>10</td>
+					<td>10</td>
+					<td>冲突</td>
+					<td>12</td>
+			</tr>
+			<tr>
+					<td>79</td>
+					<td>1</td>
+					<td>冲突</td>
+					<td>0</td>
+			</tr>
+	</tbody>
+</table>
+<p>哈希表最终状态：</p>
+<pre tabindex="0"><code>[0] 79  [1] 14  [2] 01  [3] 68  [4] 27  [5] 55
+[6] 19  [7] 20  [8] 84  [9] —   [10] 23 [11] 11  [12] 10
+</code></pre><p><strong>ASL 成功</strong>：</p>
+<table>
+	<thead>
+			<tr>
+					<th>key</th>
+					<th>比较次数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>19</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>14</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>23</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>01</td>
+					<td>2</td>
+			</tr>
+			<tr>
+					<td>68</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>20</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>84</td>
+					<td>3</td>
+			</tr>
+			<tr>
+					<td>27</td>
+					<td>4</td>
+			</tr>
+			<tr>
+					<td>55</td>
+					<td>3</td>
+			</tr>
+			<tr>
+					<td>11</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>10</td>
+					<td>3</td>
+			</tr>
+			<tr>
+					<td>79</td>
+					<td>9</td>
+			</tr>
+	</tbody>
+</table>
+<p>$$ASL_{成功} = \frac{1+1+1+2+1+1+3+4+3+1+3+9}{12} = \frac{30}{12} = 2.5$$</p>
+<hr>
+<h2 id="10-查找算法对比总结">10. 查找算法对比总结</h2>
+<table>
+	<thead>
+			<tr>
+					<th>查找方法</th>
+					<th>数据要求</th>
+					<th>时间复杂度</th>
+					<th>空间复杂度</th>
+					<th>适用场景</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>顺序查找</td>
+					<td>无要求</td>
+					<td>$O(n)$</td>
+					<td>$O(1)$</td>
+					<td>小数据、无序</td>
+			</tr>
+			<tr>
+					<td>二分查找</td>
+					<td>有序、顺序存储</td>
+					<td>$O(\log n)$</td>
+					<td>$O(1)$</td>
+					<td>静态有序表</td>
+			</tr>
+			<tr>
+					<td>分块查找</td>
+					<td>块间有序</td>
+					<td>$O(\sqrt{n})$</td>
+					<td>索引空间</td>
+					<td>动态变化表</td>
+			</tr>
+			<tr>
+					<td>BST 查找</td>
+					<td>无要求</td>
+					<td>$O(\log n) \sim O(n)$</td>
+					<td>树存储</td>
+					<td>动态查找</td>
+			</tr>
+			<tr>
+					<td>AVL 查找</td>
+					<td>无要求</td>
+					<td>$O(\log n)$</td>
+					<td>树存储</td>
+					<td>查找密集</td>
+			</tr>
+			<tr>
+					<td>红黑树查找</td>
+					<td>无要求</td>
+					<td>$O(\log n)$</td>
+					<td>树存储</td>
+					<td>插入/删除密集</td>
+			</tr>
+			<tr>
+					<td>B 树查找</td>
+					<td>无要求</td>
+					<td>$O(\log n)$</td>
+					<td>树存储</td>
+					<td>外存/数据库</td>
+			</tr>
+			<tr>
+					<td>哈希查找</td>
+					<td>无要求</td>
+					<td>$O(1)$ 期望</td>
+					<td>哈希表</td>
+					<td>快速等值查询</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="11-常见考题类型">11. 常见考题类型</h2>
+<h3 id="题型一构造判定树计算-asl">题型一：构造判定树，计算 ASL</h3>
+<blockquote>
+<p>给定有序表，画出二分查找的判定树（圆描结点 + 方描失败），计算 ASL。</p>
+</blockquote>
+<h3 id="题型二bst-的插入与删除">题型二：BST 的插入与删除</h3>
+<blockquote>
+<p>给定关键字序列，一步步构造 BST，画出每一步后的树形。</p>
+</blockquote>
+<h3 id="题型三avl-平衡调整">题型三：AVL 平衡调整</h3>
+<blockquote>
+<p>给定插入序列，构造 AVL 树，指出每次调整的类型（LL/RR/LR/RL）。</p>
+</blockquote>
+<h3 id="题型四b-树的插入与删除">题型四：B 树的插入与删除</h3>
+<blockquote>
+<p>给定 $m$ 阶 B 树，依次插入/删除关键字，画出最终树形。</p>
+</blockquote>
+<h3 id="题型五哈希表构造--asl-计算">题型五：哈希表构造 + ASL 计算</h3>
+<blockquote>
+<p>给定关键字 + 哈希函数 + 冲突处理方法，构造哈希表并计算 ASL。</p>
+</blockquote>
+<h3 id="题型六哈希函数设计--asl-计算">题型六：哈希函数设计 + ASL 计算</h3>
+<blockquote>
+<p>链地址法下的哈希表构造和 ASL 分析。</p>
+</blockquote>
+<hr>
+<h2 id="附录核心公式速记">附录：核心公式速记</h2>
+<ol>
+<li>
+<p><strong>顺序查找</strong>：$ASL_{成功} = \frac{n+1}{2}$</p>
+</li>
+<li>
+<p><strong>二分查找判定树高度</strong>：$\lceil \log_2(n+1) \rceil$</p>
+</li>
+<li>
+<p><strong>二分查找 ASL</strong>：$\frac{n+1}{n}\log_2(n+1) - 1$</p>
+</li>
+<li>
+<p><strong>分块查找最优</strong>：$s = \sqrt{n}$，$ASL_{min} = \sqrt{n} + 1$</p>
+</li>
+<li>
+<p><strong>AVL 平衡因子</strong>：左高 - 右高，只能取 -1, 0, +1</p>
+</li>
+<li>
+<p><strong>$m$ 阶 B 树关键字数</strong>：$\lceil m/2 \rceil - 1 \le n \le m - 1$</p>
+</li>
+<li>
+<p><strong>装填因子</strong>：$\alpha = \frac{记录数}{表长}$</p>
+</li>
+<li>
+<p><strong>哈希 ASL</strong>（链地址法成功）：$1 + \frac{\alpha}{2}$</p>
+</li>
+</ol>
+<hr>
+<blockquote>
+<p>💡 <strong>备考建议</strong>：重点掌握二分查找（判定树 + ASL）、AVL 树的四种调整、B/B+ 树的区别、哈希表的构造和冲突处理，这四部分是考试高频考点。</p>
+</blockquote>
+
+  </div>
+</article>
+<div class="text-center mt-8">
+  <a href="/" class="text-white/40 hover:text-white/70 transition-colors text-sm">&larr; Back to Home</a>
+</div>
+
+
+<div class="glass-card !p-6 mt-8">
+  <script src="https://giscus.app/client.js"
+    data-repo="yahoofunny/blog"
+    data-repo-id="R_kgDOS56yEA"
+    data-category="General"
+    data-category-id="DIC_kwDOS56yEM4DABSb"
+    data-mapping="pathname"
+    data-theme="dark_dimmed"
+    data-lang="zh-CN"
+    crossorigin="anonymous" async>
+  </script>
+</div>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="relative z-10 flex justify-center items-center gap-3 text-white/40 text-xs py-8">
+    <a href="mailto:bingtao2077@gmail.com" class="hover:text-white/60 transition-colors" title="Email">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 4-10 8L2 4"/></svg>
+    </a>
+    <span>|</span>
+    <a href="https://www.zhihu.com/people/liu-run-run-28" target="_blank" class="hover:text-white/60 transition-colors">知乎</a>
+    <span>— bt&#39;s Blog &copy; 2026</span>
+  </footer>
+
+  <script>
+    window._toggleSidebar=function(){
+      var s=document.getElementById('sidebar-mobile');
+      var o=document.getElementById('sidebar-overlay');
+      var i=document.getElementById('sb-icon');
+      var open=s&&s.style.transform==='translateX(0px)';
+      if(open){if(s)s.style.transform='translateX(-100%)';if(o)o.classList.add('hidden');if(i)i.innerHTML='<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'}
+      else{if(s)s.style.transform='translateX(0)';if(o)o.classList.remove('hidden');if(i)i.innerHTML='<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'}
+    };
+    document.addEventListener('DOMContentLoaded',function(){
+      var s=document.getElementById('sidebar');
+      var mc=document.getElementById('sidebar-content');
+      if(s&&mc)mc.innerHTML=s.innerHTML;
+      var o=document.getElementById('sidebar-overlay');
+      if(o)o.addEventListener('click',window._toggleSidebar);
+    });
+  </script>
+</body>
+</html>
